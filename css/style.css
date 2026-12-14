@@ -300,6 +300,13 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
   line-height: 48px; transition: background .18s;
 }
 .modal-buy:hover { background: var(--primary-hover); color: #fff; }
+.modal-links-row { display: flex; gap: 10px; margin-top: 10px; }
+.modal-link-secondary {
+  flex: 1; min-height: 42px; border: 1px solid var(--border); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; color: var(--text);
+  font-size: 14px; font-weight: 600; text-align: center; transition: .18s;
+}
+.modal-link-secondary:hover { border-color: var(--primary); color: var(--primary); background: #FFF6F4; }
 .modal-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 
 /* Propose an idea */
