@@ -63,6 +63,12 @@
 
   const CATALOG_COUNT = GIFTS.length;
 
+  const TWEMOJI_BASE = "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/";
+
+  function parseEmoji(el) {
+    if (window.twemoji && el) window.twemoji.parse(el, { folder: "svg", ext: ".svg", base: TWEMOJI_BASE });
+  }
+
   const FAVS_KEY = "cadeaupile:favs";
 
   function loadFavs() {
@@ -111,6 +117,7 @@
         saveFavs(favs);
       });
       card.querySelector(".gift-cta").addEventListener("click", () => openGiftModal(gift));
+      parseEmoji(card.querySelector(".gift-icon"));
       frag.appendChild(card);
     });
 
@@ -132,6 +139,7 @@
         <span class="cat-icon">${cat.icon}</span>
         <span class="cat-name">${cat.name}</span>
       `;
+      parseEmoji(tile.querySelector(".cat-icon"));
       frag.appendChild(tile);
     });
 
@@ -265,6 +273,7 @@
       occEl.textContent = gift.occ;
       imageEl.className = `modal-image ${gift.swatch}`;
       iconEl.textContent = gift.icon;
+      parseEmoji(iconEl);
       overlay.style.display = "flex";
       document.getElementById("modal-close").focus();
     };
@@ -297,5 +306,6 @@
     setupMobileMenu();
     setupFilters();
     setupNewsletterForm();
+    document.querySelectorAll(".collage-icon").forEach(parseEmoji);
   });
 })();
