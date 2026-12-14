@@ -221,7 +221,7 @@
     const imageEl = document.getElementById("modal-image");
     const iconEl = document.getElementById("modal-icon");
     const amazonLink = document.getElementById("modal-buy-amazon");
-    const fnacLink = document.getElementById("modal-buy-fnac");
+    const storeLink = document.getElementById("modal-buy-store");
     const shoppingLink = document.getElementById("modal-buy-shopping");
     let lastFocused = null;
 
@@ -241,8 +241,10 @@
       parseEmoji(iconEl);
       const query = encodeURIComponent(gift.name);
       amazonLink.href = `https://www.amazon.fr/s?k=${query}`;
-      fnacLink.href = `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${query}`;
       shoppingLink.href = `https://www.google.com/search?tbm=shop&q=${query}`;
+      const store = CATEGORY_STORES[gift.category];
+      storeLink.textContent = store.name;
+      storeLink.href = `https://www.google.com/search?q=${encodeURIComponent("site:" + store.domain + " " + gift.name)}`;
       overlay.style.display = "flex";
       document.getElementById("modal-close").focus();
     };

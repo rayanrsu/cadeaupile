@@ -234,3 +234,12 @@ const CATEGORIES = [
     { name: "Tech & gadgets", swatch: "cat-swatch-5", icon: "💻" },
     { name: "Petit prix, grand effet", swatch: "cat-swatch-6", icon: "💶" }
 ];
+
+const CATEGORY_STORES = {
+  "Tech & gadgets": { name: "Boulanger", domain: "boulanger.com" },
+  "Pour les gamers": { name: "Cultura", domain: "cultura.com" },
+  "Créatifs & DIY": { name: "Cultura", domain: "cultura.com" },
+  "Gourmands": { name: "Nature & Découvertes", domain: "natureetdecouvertes.com" },
+  "Cocooning maison": { name: "Maisons du Monde", domain: "maisonsdumonde.com" },
+  "Petit prix, grand effet": { name: "Action", domain: "action.com" }
+};
