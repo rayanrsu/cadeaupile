@@ -1,48 +1,48 @@
 (() => {
   const GIFTS = [
-    { name: "Bougie parfumée artisanale", price: 9, who: "collègue", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
-    { name: "Chaussettes à motifs rigolotes", price: 8, who: "ado", occ: "anniversaire", swatch: "swatch-green" },
-    { name: "Porte-clés gravé sur mesure", price: 7, who: "couple", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Tablette de chocolat grand cru", price: 6, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
-    { name: "Carnet de notes en cuir", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Petit jeu de cartes à collectionner", price: 8, who: "enfant", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Coffret de savons artisanaux", price: 9, who: "adulte", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Marque-pages en bois gravé", price: 6, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green" },
-    { name: "Sachet découverte de thés du monde", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-pink" },
+    { name: "Bougie parfumée artisanale", price: 9, who: "collègue", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Cocooning maison" },
+    { name: "Chaussettes à motifs rigolotes", price: 8, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet" },
+    { name: "Porte-clés gravé sur mesure", price: 7, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet" },
+    { name: "Tablette de chocolat grand cru", price: 6, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Gourmands" },
+    { name: "Carnet de notes en cuir", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-green", category: "Créatifs & DIY" },
+    { name: "Petit jeu de cartes à collectionner", price: 8, who: "enfant", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers" },
+    { name: "Coffret de savons artisanaux", price: 9, who: "adulte", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison" },
+    { name: "Marque-pages en bois gravé", price: 6, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Créatifs & DIY" },
+    { name: "Sachet découverte de thés du monde", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-pink", category: "Gourmands" },
 
-    { name: "Coffret dégustation de thés", price: 28, who: "adulte", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Carnet de croquis premium", price: 22, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-pink" },
-    { name: "Kit plantes aromatiques d'intérieur", price: 24, who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Jeu de société format poche", price: 18, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
-    { name: "Gourde isotherme", price: 19, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Plaid polaire", price: 25, who: "couple", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Puzzle 1000 pièces", price: 16, who: "adulte", occ: "Noël", swatch: "swatch-green" },
-    { name: "Kit de café de spécialité", price: 26, who: "adulte", occ: "crémaillère", swatch: "swatch-tan" },
-    { name: "Bougie de luxe au parfum boisé", price: 24, who: "couple", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Écouteurs filaires haute qualité", price: 20, who: "ado", occ: "anniversaire", swatch: "swatch-green" },
-    { name: "Roman best-seller du moment", price: 14, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
-    { name: "Kit de bricolage bois à monter", price: 23, who: "enfant", occ: "Noël", swatch: "swatch-pink" },
-    { name: "Jeu de construction en briques", price: 29, who: "enfant", occ: "anniversaire", swatch: "swatch-green" },
+    { name: "Coffret dégustation de thés", price: 28, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands" },
+    { name: "Carnet de croquis premium", price: 22, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Créatifs & DIY" },
+    { name: "Kit plantes aromatiques d'intérieur", price: 24, who: "collègue", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison" },
+    { name: "Jeu de société format poche", price: 18, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Pour les gamers" },
+    { name: "Gourde isotherme", price: 19, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet" },
+    { name: "Plaid polaire", price: 25, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison" },
+    { name: "Puzzle 1000 pièces", price: 16, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers" },
+    { name: "Kit de café de spécialité", price: 26, who: "adulte", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands" },
+    { name: "Bougie de luxe au parfum boisé", price: 24, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Cocooning maison" },
+    { name: "Écouteurs filaires haute qualité", price: 20, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Tech & gadgets" },
+    { name: "Roman best-seller du moment", price: 14, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Petit prix, grand effet" },
+    { name: "Kit de bricolage bois à monter", price: 23, who: "enfant", occ: "Noël", swatch: "swatch-pink", category: "Créatifs & DIY" },
+    { name: "Jeu de construction en briques", price: 29, who: "enfant", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers" },
 
-    { name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", fav: true },
-    { name: "Plaid en grosse maille", price: 39, who: "couple", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Jeu de société pour soirées", price: 32, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-pink" },
-    { name: "Lampe d'ambiance connectée", price: 36, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-pink" },
-    { name: "Kit à cocktails maison", price: 34, who: "couple", occ: "anniversaire", swatch: "swatch-green" },
-    { name: "Coffret dégustation bières artisanales", price: 38, who: "adulte", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Mini four à raclette", price: 42, who: "couple", occ: "crémaillère", swatch: "swatch-pink" },
-    { name: "Sac à dos citadin", price: 45, who: "jeune adulte", occ: "Noël", swatch: "swatch-green" },
-    { name: "Coffret massage duo", price: 48, who: "couple", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Trottinette pliable enfant", price: 49, who: "enfant", occ: "anniversaire", swatch: "swatch-green" },
+    { name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", fav: true, category: "Tech & gadgets" },
+    { name: "Plaid en grosse maille", price: 39, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison" },
+    { name: "Jeu de société pour soirées", price: 32, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Pour les gamers" },
+    { name: "Lampe d'ambiance connectée", price: 36, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-pink", category: "Tech & gadgets" },
+    { name: "Kit à cocktails maison", price: 34, who: "couple", occ: "anniversaire", swatch: "swatch-green", category: "Gourmands" },
+    { name: "Coffret dégustation bières artisanales", price: 38, who: "adulte", occ: "Noël", swatch: "swatch-tan", category: "Gourmands" },
+    { name: "Mini four à raclette", price: 42, who: "couple", occ: "crémaillère", swatch: "swatch-pink", category: "Gourmands" },
+    { name: "Sac à dos citadin", price: 45, who: "jeune adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets" },
+    { name: "Coffret massage duo", price: 48, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Cocooning maison" },
+    { name: "Trottinette pliable enfant", price: 49, who: "enfant", occ: "anniversaire", swatch: "swatch-green", category: "Tech & gadgets" },
 
-    { name: "Mini imprimante photo", price: 62, who: "ado", occ: "Noël", swatch: "swatch-pink" },
-    { name: "Enceinte portable étanche", price: 55, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Casque à réduction de bruit", price: 89, who: "jeune adulte", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Coffret spa et soins", price: 65, who: "adulte", occ: "anniversaire", swatch: "swatch-green" },
-    { name: "Machine à café à capsules", price: 79, who: "couple", occ: "crémaillère", swatch: "swatch-tan" },
-    { name: "Tablette graphique débutant", price: 72, who: "ado", occ: "Noël", swatch: "swatch-pink" },
-    { name: "Vélo d'appartement pliable", price: 110, who: "adulte", occ: "Noël", swatch: "swatch-green" },
-    { name: "Montre connectée basique", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan" }
+    { name: "Mini imprimante photo", price: 62, who: "ado", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets" },
+    { name: "Enceinte portable étanche", price: 55, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink", category: "Tech & gadgets" },
+    { name: "Casque à réduction de bruit", price: 89, who: "jeune adulte", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets" },
+    { name: "Coffret spa et soins", price: 65, who: "adulte", occ: "anniversaire", swatch: "swatch-green", category: "Cocooning maison" },
+    { name: "Machine à café à capsules", price: 79, who: "couple", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands" },
+    { name: "Tablette graphique débutant", price: 72, who: "ado", occ: "Noël", swatch: "swatch-pink", category: "Créatifs & DIY" },
+    { name: "Vélo d'appartement pliable", price: 110, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets" },
+    { name: "Montre connectée basique", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Tech & gadgets" }
   ];
 
   function budgetBucket(price) {
@@ -73,6 +73,7 @@
       card.dataset.budget = budgetBucket(gift.price);
       card.dataset.who = gift.who;
       card.dataset.occ = gift.occ;
+      card.dataset.category = gift.category;
       card.innerHTML = `
         <div class="gift-image ${gift.swatch}">
           <span class="ph-label">photo produit</span>
@@ -105,8 +106,9 @@
 
     CATEGORIES.forEach(cat => {
       const tile = document.createElement("a");
-      tile.href = "#categories";
+      tile.href = "#idees";
       tile.className = "cat-tile";
+      tile.dataset.category = cat.name;
       tile.innerHTML = `
         <span class="cat-bg ${cat.swatch}"></span>
         <span class="cat-overlay"></span>
@@ -147,21 +149,36 @@
   function setupFilters() {
     const resultLine = document.getElementById("result-line");
     const emptyState = document.getElementById("gift-grid-empty");
+    const activeCategoryBadge = document.getElementById("active-category");
+    const activeCategoryLabel = document.getElementById("active-category-label");
     const rows = ["budget", "who", "occ"];
+    let activeCategory = null;
 
     const selectedByRow = row =>
       Array.from(document.querySelectorAll(`.filter-row[data-row="${row}"] .chip.selected`))
         .map(chip => chip.dataset.value);
 
+    const setActiveCategory = category => {
+      activeCategory = category;
+      document.querySelectorAll(".cat-tile").forEach(tile => {
+        tile.classList.toggle("active", tile.dataset.category === activeCategory);
+      });
+      activeCategoryBadge.style.display = activeCategory ? "" : "none";
+      activeCategoryLabel.textContent = activeCategory ? `Catégorie : ${activeCategory}` : "";
+      applyFilters();
+    };
+
     const applyFilters = () => {
       const selections = rows.map(row => ({ row, values: selectedByRow(row) }));
-      const nSel = selections.reduce((total, { values }) => total + values.length, 0);
+      const nSel = selections.reduce((total, { values }) => total + values.length, 0) + (activeCategory ? 1 : 0);
       let visibleCount = 0;
 
       document.querySelectorAll(".gift-card").forEach(card => {
-        const matches = selections.every(({ row, values }) =>
+        const matchesChips = selections.every(({ row, values }) =>
           values.length === 0 || values.includes(card.dataset[row])
         );
+        const matchesCategory = !activeCategory || card.dataset.category === activeCategory;
+        const matches = matchesChips && matchesCategory;
         card.style.display = matches ? "" : "none";
         if (matches) visibleCount++;
       });
@@ -180,6 +197,16 @@
         applyFilters();
       });
     });
+
+    document.querySelectorAll(".cat-tile").forEach(tile => {
+      tile.addEventListener("click", e => {
+        e.preventDefault();
+        setActiveCategory(activeCategory === tile.dataset.category ? null : tile.dataset.category);
+        document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("clear-category").addEventListener("click", () => setActiveCategory(null));
 
     document.querySelector(".cta-btn").addEventListener("click", () => {
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
