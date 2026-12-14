@@ -132,8 +132,11 @@
     const activeCategoryBadge = document.getElementById("active-category");
     const activeCategoryLabel = document.getElementById("active-category-label");
     const searchInput = document.getElementById("keyword-search");
+    const seeAllLink = document.getElementById("see-all-link");
     const rows = ["budget", "who", "gender", "occ"];
+    const PREVIEW_LIMIT = 6;
     let activeCategory = null;
+    let showAll = false;
 
     const selectedByRow = row =>
       Array.from(document.querySelectorAll(`.filter-chips[data-row="${row}"] .chip.selected`))
@@ -154,31 +157,39 @@
       const keyword = normalizeText(searchInput.value.trim());
       const nSel = selections.reduce((total, { values }) => total + values.length, 0)
         + (activeCategory ? 1 : 0) + (keyword ? 1 : 0);
-      let visibleCount = 0;
 
-      document.querySelectorAll(".gift-card").forEach(card => {
+      const matchingCards = Array.from(document.querySelectorAll(".gift-card")).filter(card => {
         const matchesChips = selections.every(({ row, values }) =>
           values.length === 0 || values.includes(card.dataset[row])
         );
         const matchesCategory = !activeCategory || card.dataset.category === activeCategory;
         const matchesKeyword = !keyword
           || normalizeText(card.querySelector(".gift-name").textContent).includes(keyword);
-        const matches = matchesChips && matchesCategory && matchesKeyword;
-        card.style.display = matches ? "" : "none";
-        if (matches) visibleCount++;
+        return matchesChips && matchesCategory && matchesKeyword;
       });
+
+      const visibleCount = matchingCards.length;
+      const shownCount = showAll ? visibleCount : Math.min(visibleCount, PREVIEW_LIMIT);
+      document.querySelectorAll(".gift-card").forEach(card => { card.style.display = "none"; });
+      matchingCards.slice(0, shownCount).forEach(card => { card.style.display = ""; });
+
+      const hasMore = !showAll && visibleCount > PREVIEW_LIMIT;
+      seeAllLink.style.display = hasMore ? "" : "none";
 
       emptyState.style.display = visibleCount === 0 ? "" : "none";
       const verb = visibleCount > 1 ? "correspondent" : "correspond";
-      resultLine.textContent = nSel > 0
+      const shownNote = hasMore ? ` (${shownCount} affichées)` : "";
+      const base = nSel > 0
         ? `${CATALOG_COUNT} idées dans notre catalogue · ${visibleCount} ${verb} à tes filtres`
         : `${CATALOG_COUNT} idées dans notre catalogue`;
+      resultLine.textContent = base + shownNote;
     };
 
     document.querySelectorAll(".chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const selected = chip.classList.toggle("selected");
         chip.setAttribute("aria-pressed", selected ? "true" : "false");
+        showAll = false;
         applyFilters();
       });
     });
@@ -186,28 +197,27 @@
     document.querySelectorAll(".cat-tile").forEach(tile => {
       tile.addEventListener("click", e => {
         e.preventDefault();
+        showAll = false;
         setActiveCategory(activeCategory === tile.dataset.category ? null : tile.dataset.category);
         document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
       });
     });
 
-    document.getElementById("clear-category").addEventListener("click", () => setActiveCategory(null));
+    document.getElementById("clear-category").addEventListener("click", () => {
+      showAll = false;
+      setActiveCategory(null);
+    });
 
-    searchInput.addEventListener("input", applyFilters);
+    searchInput.addEventListener("input", () => { showAll = false; applyFilters(); });
 
     document.querySelector(".cta-btn").addEventListener("click", () => {
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("see-all-link").addEventListener("click", e => {
+    seeAllLink.addEventListener("click", e => {
       e.preventDefault();
-      document.querySelectorAll(".chip.selected").forEach(chip => {
-        chip.classList.remove("selected");
-        chip.setAttribute("aria-pressed", "false");
-      });
-      searchInput.value = "";
-      setActiveCategory(null);
-      document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+      showAll = true;
+      applyFilters();
     });
 
     applyFilters();
