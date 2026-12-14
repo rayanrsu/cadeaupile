@@ -177,6 +177,14 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .section-link { font-size: 15px; font-weight: 600; }
 
 /* Gift grid */
+.search-row { margin-bottom: clamp(16px, 2vw, 24px); }
+.search-input {
+  width: 100%; min-height: 50px; padding: 0 18px; border: 1px solid var(--border); border-radius: 8px;
+  background: #fff; font-size: 15.5px; color: var(--text);
+}
+.search-input::placeholder { color: #9C948C; }
+.search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255, 107, 91, .2); }
+
 .active-category {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: clamp(16px, 2vw, 24px);
   padding: 8px 8px 8px 16px; border-radius: 999px; background: #FFF1EE; border: 1px solid #FFD3CC;

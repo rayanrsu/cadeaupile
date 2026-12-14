@@ -121,11 +121,16 @@
     window.addEventListener("resize", () => { if (window.innerWidth >= 860) closeMenu(); });
   }
 
+  function normalizeText(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
   function setupFilters() {
     const resultLine = document.getElementById("result-line");
     const emptyState = document.getElementById("gift-grid-empty");
     const activeCategoryBadge = document.getElementById("active-category");
     const activeCategoryLabel = document.getElementById("active-category-label");
+    const searchInput = document.getElementById("keyword-search");
     const rows = ["budget", "who", "occ"];
     let activeCategory = null;
 
@@ -145,7 +150,9 @@
 
     const applyFilters = () => {
       const selections = rows.map(row => ({ row, values: selectedByRow(row) }));
-      const nSel = selections.reduce((total, { values }) => total + values.length, 0) + (activeCategory ? 1 : 0);
+      const keyword = normalizeText(searchInput.value.trim());
+      const nSel = selections.reduce((total, { values }) => total + values.length, 0)
+        + (activeCategory ? 1 : 0) + (keyword ? 1 : 0);
       let visibleCount = 0;
 
       document.querySelectorAll(".gift-card").forEach(card => {
@@ -153,7 +160,9 @@
           values.length === 0 || values.includes(card.dataset[row])
         );
         const matchesCategory = !activeCategory || card.dataset.category === activeCategory;
-        const matches = matchesChips && matchesCategory;
+        const matchesKeyword = !keyword
+          || normalizeText(card.querySelector(".gift-name").textContent).includes(keyword);
+        const matches = matchesChips && matchesCategory && matchesKeyword;
         card.style.display = matches ? "" : "none";
         if (matches) visibleCount++;
       });
@@ -183,6 +192,8 @@
 
     document.getElementById("clear-category").addEventListener("click", () => setActiveCategory(null));
 
+    searchInput.addEventListener("input", applyFilters);
+
     document.querySelector(".cta-btn").addEventListener("click", () => {
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
     });
@@ -193,6 +204,7 @@
         chip.classList.remove("selected");
         chip.setAttribute("aria-pressed", "false");
       });
+      searchInput.value = "";
       setActiveCategory(null);
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
     });
