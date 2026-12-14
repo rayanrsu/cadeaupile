@@ -289,6 +289,31 @@
     return open;
   }
 
+  function setupProposerForm() {
+    const form = document.getElementById("proposer-form");
+    const errorEl = document.getElementById("proposer-error");
+    const successEl = document.getElementById("proposer-success");
+    const submitBtn = form.querySelector(".proposer-submit");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      errorEl.style.display = "none";
+      submitBtn.disabled = true;
+
+      const body = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body })
+        .then(res => {
+          if (!res.ok) throw new Error("network");
+          form.style.display = "none";
+          successEl.style.display = "block";
+        })
+        .catch(() => {
+          errorEl.style.display = "block";
+          submitBtn.disabled = false;
+        });
+    });
+  }
+
   function setupNewsletterForm() {
     const form = document.getElementById("newsletter-form");
     form.addEventListener("submit", e => {
@@ -308,6 +333,7 @@
     setupMobileMenu();
     setupFilters();
     setupNewsletterForm();
+    setupProposerForm();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
   });
 })();

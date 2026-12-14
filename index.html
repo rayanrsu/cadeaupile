@@ -175,7 +175,40 @@
   </div>
 </section>
 
-<footer id="proposer" class="site-footer">
+<section id="proposer" class="section-proposer">
+  <div class="container">
+    <div class="proposer-card">
+      <h2 class="section-title">Propose une idée de cadeau</h2>
+      <p class="proposer-sub">Tu as trouvé un cadeau qui tombe toujours juste ? Partage-le, on l'ajoutera peut-être au catalogue.</p>
+
+      <form name="proposition-cadeau" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="proposer-form">
+        <input type="hidden" name="form-name" value="proposition-cadeau">
+        <p class="hp-field"><label>Ne pas remplir : <input name="bot-field"></label></p>
+
+        <div class="form-row">
+          <label for="p-idee">Ton idée de cadeau *</label>
+          <input type="text" id="p-idee" name="idee" required placeholder="Ex. : lampe de sel de l'Himalaya">
+        </div>
+        <div class="form-row">
+          <label for="p-lien">Lien ou boutique (optionnel)</label>
+          <input type="url" id="p-lien" name="lien" placeholder="https://...">
+        </div>
+        <div class="form-row">
+          <label for="p-prenom">Ton prénom (optionnel)</label>
+          <input type="text" id="p-prenom" name="prenom" placeholder="Pour te citer, si tu veux">
+        </div>
+
+        <button type="submit" class="proposer-submit">Envoyer l'idée</button>
+        <p class="proposer-error" id="proposer-error" style="display:none">L'envoi a échoué — réessaie dans un instant.</p>
+      </form>
+      <div class="proposer-success" id="proposer-success" style="display:none">
+        <p>Merci ! Ton idée a bien été envoyée. 🎁</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -185,9 +218,9 @@
         </div>
         <p class="footer-tagline">On t'aide à offrir sans stresser.</p>
         <div class="footer-social">
-          <a href="#proposer" aria-label="Instagram" class="social-btn">IG</a>
-          <a href="#proposer" aria-label="Pinterest" class="social-btn">PI</a>
-          <a href="#proposer" aria-label="TikTok" class="social-btn">TT</a>
+          <a href="#" aria-label="Instagram" class="social-btn">IG</a>
+          <a href="#" aria-label="Pinterest" class="social-btn">PI</a>
+          <a href="#" aria-label="TikTok" class="social-btn">TT</a>
         </div>
       </div>
 
@@ -212,9 +245,9 @@
       <div>
         <div class="footer-col-title">Légal</div>
         <div class="footer-links">
-          <a href="#proposer">Mentions légales</a>
-          <a href="#proposer">Confidentialité</a>
-          <a href="#proposer">Cookies</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Confidentialité</a>
+          <a href="#">Cookies</a>
         </div>
       </div>
     </div>
