@@ -1,14 +1,21 @@
 (() => {
   const GIFTS = [
-    { name: "Casque audio sans fil", price: "≈ 45 €", who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan" },
-    { name: "Coffret dégustation de thés", price: "≈ 28 €", who: "adulte", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Mini imprimante photo", price: "≈ 62 €", who: "ado", occ: "Noël", swatch: "swatch-pink", fav: true },
-    { name: "Plaid en grosse maille", price: "≈ 39 €", who: "couple", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Carnet de croquis premium", price: "≈ 22 €", who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green" },
-    { name: "Enceinte portable étanche", price: "≈ 55 €", who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
-    { name: "Kit plantes aromatiques d'intérieur", price: "≈ 24 €", who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Jeu de société pour soirées", price: "≈ 32 €", who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan" }
+    { name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan" },
+    { name: "Coffret dégustation de thés", price: 28, who: "adulte", occ: "crémaillère", swatch: "swatch-green" },
+    { name: "Mini imprimante photo", price: 62, who: "ado", occ: "Noël", swatch: "swatch-pink", fav: true },
+    { name: "Plaid en grosse maille", price: 39, who: "couple", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Carnet de croquis premium", price: 22, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green" },
+    { name: "Enceinte portable étanche", price: 55, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Kit plantes aromatiques d'intérieur", price: 24, who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
+    { name: "Jeu de société pour soirées", price: 32, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan" }
   ];
+
+  function budgetBucket(price) {
+    if (price < 10) return "moins de 10 €";
+    if (price <= 30) return "10 à 30 €";
+    if (price <= 50) return "30 à 50 €";
+    return "plus de 50 €";
+  }
 
   const CATEGORIES = [
     { name: "Pour les gamers", swatch: "cat-swatch-1" },
@@ -28,6 +35,9 @@
     GIFTS.forEach((gift, i) => {
       const card = document.createElement("article");
       card.className = "gift-card";
+      card.dataset.budget = budgetBucket(gift.price);
+      card.dataset.who = gift.who;
+      card.dataset.occ = gift.occ;
       card.innerHTML = `
         <div class="gift-image ${gift.swatch}">
           <span class="ph-label">photo produit</span>
@@ -35,7 +45,7 @@
         </div>
         <div class="gift-body">
           <h3 class="gift-name">${gift.name}</h3>
-          <div class="gift-price">${gift.price}</div>
+          <div class="gift-price">≈ ${gift.price} €</div>
           <div class="gift-tags">
             <span class="tag-who">${gift.who}</span>
             <span class="tag-occ">${gift.occ}</span>
@@ -101,23 +111,49 @@
 
   function setupFilters() {
     const resultLine = document.getElementById("result-line");
+    const emptyState = document.getElementById("gift-grid-empty");
+    const rows = ["budget", "who", "occ"];
 
-    const updateResultLine = () => {
-      const nSel = document.querySelectorAll(".chip.selected").length;
+    const selectedByRow = row =>
+      Array.from(document.querySelectorAll(`.filter-row[data-row="${row}"] .chip.selected`))
+        .map(chip => chip.dataset.value);
+
+    const updateResultLine = nSel => {
       resultLine.textContent = nSel > 0
         ? `${CATALOG_COUNT} idées dans notre catalogue · ${nSel} filtres actifs`
         : `${CATALOG_COUNT} idées dans notre catalogue`;
+    };
+
+    const applyFilters = () => {
+      const selections = rows.map(row => ({ row, values: selectedByRow(row) }));
+      let visibleCount = 0;
+
+      document.querySelectorAll(".gift-card").forEach(card => {
+        const matches = selections.every(({ row, values }) =>
+          values.length === 0 || values.includes(card.dataset[row])
+        );
+        card.style.display = matches ? "" : "none";
+        if (matches) visibleCount++;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "" : "none";
     };
 
     document.querySelectorAll(".chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const selected = chip.classList.toggle("selected");
         chip.setAttribute("aria-pressed", selected ? "true" : "false");
-        updateResultLine();
+        updateResultLine(document.querySelectorAll(".chip.selected").length);
+        applyFilters();
       });
     });
 
-    updateResultLine();
+    document.querySelector(".cta-btn").addEventListener("click", () => {
+      document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    });
+
+    updateResultLine(document.querySelectorAll(".chip.selected").length);
+    applyFilters();
   }
 
   function setupNewsletterForm() {
