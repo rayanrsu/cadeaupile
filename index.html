@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CadeauPile — Le cadeau qui tombe pile, en 30 secondes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"><span class="bar-h"></span><span class="bar-v"></span></span>
+      <span class="logo-word">CadeauPile</span>
+    </a>
+
+    <div class="spacer"></div>
+
+    <nav class="nav-desktop">
+      <a href="#idees" class="nav-link">Toutes les idées</a>
+      <a href="#categories" class="nav-link">Catégories</a>
+      <a href="#apropos" class="nav-link">À propos</a>
+      <a href="#proposer" class="nav-link nav-cta">Proposer une idée</a>
+    </nav>
+
+    <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="nav-mobile">
+    <a href="#idees">Toutes les idées</a>
+    <a href="#categories">Catégories</a>
+    <a href="#apropos">À propos</a>
+    <a href="#proposer" class="nav-cta">Proposer une idée</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-text">
+      <h1 class="hero-title">Le cadeau qui tombe pile,<br>en 30 secondes</h1>
+      <p class="hero-sub">Réponds à trois questions, on te sort une liste d'idées qui tombent juste. Sans te prendre la tête.</p>
+    </div>
+
+    <div class="hero-row">
+      <div class="filter-card">
+        <div class="filter-row" data-row="budget">
+          <div class="filter-label">Mon budget</div>
+          <div class="filter-chips">
+            <button class="chip" data-value="moins de 10 €">moins de 10 €</button>
+            <button class="chip selected" data-value="10 à 30 €" aria-pressed="true">10 à 30 €</button>
+            <button class="chip" data-value="30 à 50 €">30 à 50 €</button>
+            <button class="chip" data-value="plus de 50 €">plus de 50 €</button>
+          </div>
+        </div>
+
+        <div class="filter-row" data-row="who">
+          <div class="filter-label">Pour qui ?</div>
+          <div class="filter-chips">
+            <button class="chip" data-value="ado">ado</button>
+            <button class="chip selected" data-value="jeune adulte" aria-pressed="true">jeune adulte</button>
+            <button class="chip" data-value="adulte">adulte</button>
+            <button class="chip" data-value="enfant">enfant</button>
+            <button class="chip" data-value="couple">couple</button>
+            <button class="chip" data-value="collègue">collègue</button>
+          </div>
+        </div>
+
+        <div class="filter-row" data-row="occ">
+          <div class="filter-label">L'occasion</div>
+          <div class="filter-chips">
+            <button class="chip selected" data-value="anniversaire" aria-pressed="true">anniversaire</button>
+            <button class="chip" data-value="Noël">Noël</button>
+            <button class="chip" data-value="juste pour faire plaisir">juste pour faire plaisir</button>
+            <button class="chip" data-value="crémaillère">crémaillère</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="cta-btn">Voir les idées</button>
+        <p class="result-line" id="result-line">142 idées dans notre catalogue · 3 filtres actifs</p>
+      </div>
+
+      <div class="collage">
+        <div class="collage-inner">
+          <div class="collage-item collage-1"><span class="ph-label">photo cadeau 1</span></div>
+          <div class="collage-item collage-2"><span class="ph-label">photo cadeau 2</span></div>
+          <div class="collage-item collage-3"><span class="ph-label">photo cadeau 3</span></div>
+          <div class="collage-item collage-4"><span class="ph-label">photo cadeau 4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container trust-inner">
+    <div class="trust-item"><span class="trust-icon">✓</span><span class="trust-text">Des idées vérifiées, pas de la pub déguisée</span></div>
+    <div class="trust-item"><span class="trust-icon">↻</span><span class="trust-text">Mis à jour chaque semaine</span></div>
+    <div class="trust-item"><span class="trust-icon">€</span><span class="trust-text">Prix indicatifs et liens directs</span></div>
+  </div>
+</section>
+
+<section id="idees" class="section-idees">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Idées populaires en ce moment</h2>
+      <a href="#idees" class="section-link">Tout voir →</a>
+    </div>
+
+    <div class="gift-grid" id="gift-grid">
+      <!-- gift cards injected by js/main.js from GIFTS -->
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="section-categories">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:clamp(24px,3vw,38px)">Parcourir par catégorie</h2>
+    <div class="cat-grid" id="cat-grid">
+      <!-- category tiles injected by js/main.js from CATEGORIES -->
+    </div>
+  </div>
+</section>
+
+<section id="apropos" class="section-apropos">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:clamp(28px,3.5vw,48px)">Trois étapes, zéro prise de tête</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Choisis tes filtres</h3>
+        <p class="step-body">Budget, destinataire, occasion. Trois clics suffisent.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Parcours les idées</h3>
+        <p class="step-body">Une sélection classée du plus pertinent au moins évident.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Fais ton choix</h3>
+        <p class="step-body">Chaque idée a un lien direct pour l'acheter au meilleur endroit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2 class="newsletter-title">Une nouvelle sélection chaque semaine</h2>
+    <p class="newsletter-sub">Reçois 5 idées de cadeaux triées sur le volet, tous les vendredis.</p>
+    <form class="newsletter-form" id="newsletter-form">
+      <input type="email" required placeholder="ton@email.fr" aria-label="Adresse e-mail" class="newsletter-input">
+      <button type="submit" class="newsletter-btn">Je m'abonne</button>
+    </form>
+    <p class="newsletter-note">Pas de spam. Désinscription en un clic.</p>
+  </div>
+</section>
+
+<footer id="proposer" class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="footer-logo-mark"><span class="bar-h"></span><span class="bar-v"></span></span>
+          <span class="footer-logo-word">CadeauPile</span>
+        </div>
+        <p class="footer-tagline">On t'aide à offrir sans stresser.</p>
+        <div class="footer-social">
+          <a href="#proposer" aria-label="Instagram" class="social-btn">IG</a>
+          <a href="#proposer" aria-label="Pinterest" class="social-btn">PI</a>
+          <a href="#proposer" aria-label="TikTok" class="social-btn">TT</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Le site</div>
+        <div class="footer-links">
+          <a href="#idees">Toutes les idées</a>
+          <a href="#categories">Catégories</a>
+          <a href="#proposer">Proposer une idée</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">À propos</div>
+        <div class="footer-links">
+          <a href="#apropos">Notre démarche</a>
+          <a href="#apropos">Comment on gagne de l'argent</a>
+          <a href="#apropos">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Légal</div>
+        <div class="footer-links">
+          <a href="#proposer">Mentions légales</a>
+          <a href="#proposer">Confidentialité</a>
+          <a href="#proposer">Cookies</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 CadeauPile. Fait avec soin en France.</p>
+      <p class="footer-disclaimer">Certains liens sont affiliés : si tu achètes via le site, on touche une petite commission, sans surcoût pour toi.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

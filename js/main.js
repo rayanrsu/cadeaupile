@@ -1,0 +1,142 @@
+(() => {
+  const GIFTS = [
+    { name: "Casque audio sans fil", price: "≈ 45 €", who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan" },
+    { name: "Coffret dégustation de thés", price: "≈ 28 €", who: "adulte", occ: "crémaillère", swatch: "swatch-green" },
+    { name: "Mini imprimante photo", price: "≈ 62 €", who: "ado", occ: "Noël", swatch: "swatch-pink", fav: true },
+    { name: "Plaid en grosse maille", price: "≈ 39 €", who: "couple", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Carnet de croquis premium", price: "≈ 22 €", who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green" },
+    { name: "Enceinte portable étanche", price: "≈ 55 €", who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Kit plantes aromatiques d'intérieur", price: "≈ 24 €", who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
+    { name: "Jeu de société pour soirées", price: "≈ 32 €", who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan" }
+  ];
+
+  const CATEGORIES = [
+    { name: "Pour les gamers", swatch: "cat-swatch-1" },
+    { name: "Cocooning maison", swatch: "cat-swatch-2" },
+    { name: "Gourmands", swatch: "cat-swatch-3" },
+    { name: "Créatifs & DIY", swatch: "cat-swatch-4" },
+    { name: "Tech & gadgets", swatch: "cat-swatch-5" },
+    { name: "Petit prix, grand effet", swatch: "cat-swatch-6" }
+  ];
+
+  const CATALOG_COUNT = 142;
+
+  function buildGiftGrid() {
+    const grid = document.getElementById("gift-grid");
+    const frag = document.createDocumentFragment();
+
+    GIFTS.forEach((gift, i) => {
+      const card = document.createElement("article");
+      card.className = "gift-card";
+      card.innerHTML = `
+        <div class="gift-image ${gift.swatch}">
+          <span class="ph-label">photo produit</span>
+          <button class="fav-btn${gift.fav ? " active" : ""}" aria-label="Ajouter aux favoris" aria-pressed="${gift.fav ? "true" : "false"}">♥</button>
+        </div>
+        <div class="gift-body">
+          <h3 class="gift-name">${gift.name}</h3>
+          <div class="gift-price">${gift.price}</div>
+          <div class="gift-tags">
+            <span class="tag-who">${gift.who}</span>
+            <span class="tag-occ">${gift.occ}</span>
+          </div>
+          <button class="gift-cta" type="button">Voir l'idée</button>
+        </div>
+      `;
+      const favBtn = card.querySelector(".fav-btn");
+      favBtn.addEventListener("click", () => {
+        const active = favBtn.classList.toggle("active");
+        favBtn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      frag.appendChild(card);
+    });
+
+    grid.appendChild(frag);
+  }
+
+  function buildCategoryGrid() {
+    const grid = document.getElementById("cat-grid");
+    const frag = document.createDocumentFragment();
+
+    CATEGORIES.forEach(cat => {
+      const tile = document.createElement("a");
+      tile.href = "#categories";
+      tile.className = "cat-tile";
+      tile.innerHTML = `
+        <span class="cat-bg ${cat.swatch}"></span>
+        <span class="cat-overlay"></span>
+        <span class="cat-name">${cat.name}</span>
+        <span class="cat-ph-label">image catégorie</span>
+      `;
+      frag.appendChild(tile);
+    });
+
+    grid.appendChild(frag);
+  }
+
+  function setupHeaderShadow() {
+    const header = document.getElementById("site-header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  function setupMobileMenu() {
+    const btn = document.getElementById("menu-btn");
+    const nav = document.getElementById("nav-mobile");
+
+    const closeMenu = () => {
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    };
+
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+    window.addEventListener("resize", () => { if (window.innerWidth >= 860) closeMenu(); });
+  }
+
+  function setupFilters() {
+    const resultLine = document.getElementById("result-line");
+
+    const updateResultLine = () => {
+      const nSel = document.querySelectorAll(".chip.selected").length;
+      resultLine.textContent = nSel > 0
+        ? `${CATALOG_COUNT} idées dans notre catalogue · ${nSel} filtres actifs`
+        : `${CATALOG_COUNT} idées dans notre catalogue`;
+    };
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const selected = chip.classList.toggle("selected");
+        chip.setAttribute("aria-pressed", selected ? "true" : "false");
+        updateResultLine();
+      });
+    });
+
+    updateResultLine();
+  }
+
+  function setupNewsletterForm() {
+    const form = document.getElementById("newsletter-form");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const input = form.querySelector(".newsletter-input");
+      if (!input.value) return;
+      input.value = "";
+      input.placeholder = "Merci, à vendredi !";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    buildGiftGrid();
+    buildCategoryGrid();
+    setupHeaderShadow();
+    setupMobileMenu();
+    setupFilters();
+    setupNewsletterForm();
+  });
+})();
