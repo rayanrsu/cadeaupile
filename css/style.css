@@ -286,7 +286,13 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .modal-icon { font-size: 56px; filter: drop-shadow(0 3px 8px rgba(31, 29, 27, .18)); }
 .modal-title { font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px; margin: 0 0 8px; }
 .modal-price { font-family: Poppins, sans-serif; font-weight: 600; font-size: 17px; color: var(--primary); margin-bottom: 10px; }
-.modal-note { margin: 16px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.modal-buy {
+  display: block; width: 100%; min-height: 48px; margin-top: 18px; border-radius: 8px; background: var(--primary);
+  color: #fff; font-family: Poppins, sans-serif; font-weight: 600; font-size: 15.5px; text-align: center;
+  line-height: 48px; transition: background .18s;
+}
+.modal-buy:hover { background: var(--primary-hover); color: #fff; }
+.modal-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 
 /* Footer */
 .site-footer { background: #1F1D1B; color: var(--border); padding: clamp(52px, 6vw, 84px) clamp(20px, 4vw, 40px) 32px; }

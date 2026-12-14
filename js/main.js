@@ -258,6 +258,7 @@
     const occEl = document.getElementById("modal-occ");
     const imageEl = document.getElementById("modal-image");
     const iconEl = document.getElementById("modal-icon");
+    const buyLink = document.getElementById("modal-buy");
     let lastFocused = null;
 
     const close = () => {
@@ -274,6 +275,7 @@
       imageEl.className = `modal-image ${gift.swatch}`;
       iconEl.textContent = gift.icon;
       parseEmoji(iconEl);
+      buyLink.href = `https://www.amazon.fr/s?k=${encodeURIComponent(gift.name)}`;
       overlay.style.display = "flex";
       document.getElementById("modal-close").focus();
     };
