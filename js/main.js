@@ -81,14 +81,31 @@
     { name: "Hamac de voyage", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🏕️" },
     { name: "Liseuse numérique", price: 99, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "📱" },
     { name: "Coffret œnologie découverte", price: 68, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Gourmands", icon: "🍷" },
-    { name: "Table de massage pliante", price: 85, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "💆" }
+    { name: "Table de massage pliante", price: 85, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "💆" },
+
+    { name: "Album photo personnalisé", price: 26, who: "parent", occ: "anniversaire", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🖼️" },
+    { name: "Coffret bien-être pour parents", price: 45, who: "parent", occ: "Noël", swatch: "swatch-pink", category: "Cocooning maison", icon: "🛀" },
+    { name: "Bracelet d'amitié personnalisé", price: 14, who: "ami·e", occ: "anniversaire", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🧵" },
+    { name: "Jeu à deux rapide et fun", price: 22, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Pour les gamers", icon: "🎮" },
+    { name: "Kit auto-soin visage", price: 28, who: "soi-même", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Cocooning maison", icon: "🧖" },
+    { name: "Carnet bullet journal", price: 16, who: "soi-même", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Créatifs & DIY", icon: "📝" },
+    { name: "Bouquet de fleurs séchées", price: 25, who: "couple", occ: "Saint-Valentin", swatch: "swatch-green", category: "Cocooning maison", icon: "💐" },
+    { name: "Coffret chocolats & bougie", price: 22, who: "couple", occ: "Saint-Valentin", swatch: "swatch-pink", category: "Gourmands", icon: "💝" },
+    { name: "Gourde personnalisée équipe", price: 18, who: "collègue", occ: "pot de départ", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🥤" },
+    { name: "Livre d'or personnalisé", price: 24, who: "collègue", occ: "pot de départ", swatch: "swatch-green", category: "Créatifs & DIY", icon: "📖" },
+    { name: "Boîte de chocolats remerciement", price: 15, who: "collègue", occ: "remerciement", swatch: "swatch-pink", category: "Gourmands", icon: "🍬" },
+    { name: "Petite plante porte-bonheur", price: 20, who: "collègue", occ: "remerciement", swatch: "swatch-tan", category: "Cocooning maison", icon: "🍀" },
+    { name: "Appareil photo instantané premium", price: 140, who: "jeune adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "📷" },
+    { name: "Robot cuiseur multifonction", price: 180, who: "couple", occ: "crémaillère", swatch: "swatch-pink", category: "Gourmands", icon: "🍲" },
+    { name: "Casque de réalité virtuelle découverte", price: 220, who: "ado", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🥽" }
   ];
 
   function budgetBucket(price) {
     if (price < 10) return "moins de 10 €";
     if (price <= 30) return "10 à 30 €";
     if (price <= 50) return "30 à 50 €";
-    return "plus de 50 €";
+    if (price <= 100) return "50 à 100 €";
+    return "plus de 100 €";
   }
 
   const CATEGORIES = [
