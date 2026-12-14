@@ -97,15 +97,22 @@
     { name: "Petite plante porte-bonheur", price: 20, who: "collègue", occ: "remerciement", swatch: "swatch-tan", category: "Cocooning maison", icon: "🍀" },
     { name: "Appareil photo instantané premium", price: 140, who: "jeune adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "📷" },
     { name: "Robot cuiseur multifonction", price: 180, who: "couple", occ: "crémaillère", swatch: "swatch-pink", category: "Gourmands", icon: "🍲" },
-    { name: "Casque de réalité virtuelle découverte", price: 220, who: "ado", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🥽" }
+    { name: "Casque de réalité virtuelle découverte", price: 220, who: "ado", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🥽" },
+
+    { name: "Enceinte connectée haut de gamme", price: 130, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-green", category: "Tech & gadgets", icon: "🔊" },
+    { name: "Bon cadeau séjour bien-être en duo", price: 199, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Cocooning maison", icon: "🏨" },
+    { name: "Trottinette électrique pliable", price: 320, who: "jeune adulte", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🛴" }
   ];
 
   function budgetBucket(price) {
     if (price < 10) return "moins de 10 €";
-    if (price <= 30) return "10 à 30 €";
+    if (price <= 20) return "10 à 20 €";
+    if (price <= 30) return "20 à 30 €";
     if (price <= 50) return "30 à 50 €";
-    if (price <= 100) return "50 à 100 €";
-    return "plus de 100 €";
+    if (price <= 75) return "50 à 75 €";
+    if (price <= 100) return "75 à 100 €";
+    if (price <= 150) return "100 à 150 €";
+    return "plus de 150 €";
   }
 
   const CATEGORIES = [
