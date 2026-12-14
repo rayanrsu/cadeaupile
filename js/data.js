@@ -21,7 +21,7 @@ const GIFTS = [
     { name: "Écouteurs filaires haute qualité", price: 20, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Tech & gadgets", icon: "🎧" },
     { name: "Roman best-seller du moment", price: 14, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "📖" },
     { name: "Kit de bricolage bois à monter", price: 23, who: "enfant", occ: "Noël", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🔨" },
-    { name: "Jeu de construction en briques", price: 29, who: "enfant", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers", icon: "🧱" },
+    { name: "Jeu de construction en briques", price: 29, who: "enfant", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers", icon: "🧱", gender: "Garçon" },
 
     { name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", fav: true, category: "Tech & gadgets", icon: "🎧" },
     { name: "Plaid en grosse maille", price: 39, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "🧶" },
@@ -68,11 +68,11 @@ const GIFTS = [
     { name: "Set de couteaux de cuisine", price: 44, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands", icon: "🔪" },
     { name: "Kit de brassage de bière maison", price: 46, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Gourmands", icon: "🍺" },
     { name: "Chargeur sans fil design", price: 32, who: "jeune adulte", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🔌" },
-    { name: "Peluche géante", price: 35, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers", icon: "🧸" },
+    { name: "Peluche géante", price: 35, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers", icon: "🧸", gender: "Fille" },
     { name: "Plaid chauffant USB", price: 42, who: "couple", occ: "Noël", swatch: "swatch-pink", category: "Cocooning maison", icon: "🔥" },
     { name: "Jeu de société coopératif", price: 36, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Pour les gamers", icon: "🎲" },
     { name: "Kit de jardinage complet", price: 33, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison", icon: "🌱" },
-    { name: "Trousse de maquillage pro", price: 40, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "💄" },
+    { name: "Trousse de maquillage pro", price: 40, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "💄", gender: "Femme" },
 
     { name: "Appareil à pain maison", price: 65, who: "couple", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands", icon: "🍞" },
     { name: "Trottinette électrique enfant", price: 95, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "🛴" },
@@ -108,11 +108,11 @@ const GIFTS = [
     { name: "Savon parfumé en forme de fleur", price: 6, who: "couple", occ: "Saint-Valentin", swatch: "swatch-green", category: "Cocooning maison", icon: "🌸" },
     { name: "Mini jeu de poche voyage", price: 9, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Pour les gamers", icon: "🧩" },
     { name: "Carte à gratter \"Idées de sorties\"", price: 8, who: "couple", occ: "Saint-Valentin", swatch: "swatch-tan", category: "Pour les gamers", icon: "🎟️" },
-    { name: "Chouchou et accessoires cheveux", price: 7, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "🎀" },
+    { name: "Chouchou et accessoires cheveux", price: 7, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "🎀", gender: "Femme" },
     { name: "Sachet de graines à planter", price: 5, who: "collègue", occ: "remerciement", swatch: "swatch-pink", category: "Cocooning maison", icon: "🌱" },
 
     { name: "Thermomètre à thé design", price: 16, who: "adulte", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands", icon: "🌡️" },
-    { name: "Boîte à musique miniature", price: 19, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🎵" },
+    { name: "Boîte à musique miniature", price: 19, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🎵", gender: "Fille" },
     { name: "Chaussettes thermiques randonnée", price: 14, who: "ado", occ: "Noël", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "🧦" },
     { name: "Kit de tatouages éphémères", price: 12, who: "ado", occ: "anniversaire", swatch: "swatch-tan", category: "Pour les gamers", icon: "✨" },
     { name: "Mini plante à faire pousser soi-même", price: 15, who: "soi-même", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Cocooning maison", icon: "🌼" },
@@ -152,7 +152,7 @@ const GIFTS = [
     { name: "Casque gaming confort", price: 95, who: "ado", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers", icon: "🎧" },
     { name: "Appareil à pain et brioche", price: 88, who: "parent", occ: "Noël", swatch: "swatch-pink", category: "Gourmands", icon: "🍞" },
     { name: "Bon cadeau activité en plein air", price: 78, who: "ami·e", occ: "anniversaire", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🏞️" },
-    { name: "Sac à main artisanal", price: 82, who: "adulte", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "👜" },
+    { name: "Sac à main artisanal", price: 82, who: "adulte", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "👜", gender: "Femme" },
 
     { name: "Vélo pliant enfant", price: 135, who: "enfant", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🚲" },
     { name: "Appareil à raclette électrique premium", price: 110, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Gourmands", icon: "🧀" },
@@ -186,8 +186,8 @@ const GIFTS = [
 
     { name: "Coffret 3 sirops artisanaux", price: 24, who: "collègue", occ: "remerciement", swatch: "swatch-green", category: "Gourmands", icon: "🧃" },
     { name: "Écharpe en laine douce", price: 28, who: "parent", occ: "Noël", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "🧣" },
-    { name: "Kit de nail art complet", price: 22, who: "soi-même", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Cocooning maison", icon: "💅" },
-    { name: "Jeu de fléchettes en feutrine enfant", price: 20, who: "enfant", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers", icon: "🎯" },
+    { name: "Kit de nail art complet", price: 22, who: "soi-même", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Cocooning maison", icon: "💅", gender: "Femme" },
+    { name: "Jeu de fléchettes en feutrine enfant", price: 20, who: "enfant", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers", icon: "🎯", gender: "Garçon" },
     { name: "Carnet photo Polaroid", price: 25, who: "ado", occ: "anniversaire", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🖼️" },
     { name: "Bon d'une séance ciné en duo", price: 26, who: "couple", occ: "Saint-Valentin", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🎬" },
     { name: "Coffret miel et confitures locales", price: 23, who: "parent", occ: "remerciement", swatch: "swatch-green", category: "Gourmands", icon: "🍯" },
@@ -199,7 +199,7 @@ const GIFTS = [
     { name: "Plaid à motifs jacquard", price: 41, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "🧶" },
     { name: "Coffret dégustation fromages affinés", price: 37, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands", icon: "🧀" },
     { name: "Jeu de société ambiance soirée", price: 34, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Pour les gamers", icon: "🎲" },
-    { name: "Coffret bien-être homme", price: 45, who: "adulte", occ: "Saint-Valentin", swatch: "swatch-tan", category: "Cocooning maison", icon: "🧴" },
+    { name: "Coffret bien-être homme", price: 45, who: "adulte", occ: "Saint-Valentin", swatch: "swatch-tan", category: "Cocooning maison", icon: "🧴", gender: "Homme" },
 
     { name: "Appareil à glaçons sphériques", price: 54, who: "couple", occ: "Noël", swatch: "swatch-green", category: "Gourmands", icon: "🧊" },
     { name: "Kit de brassage de bière premium", price: 70, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Gourmands", icon: "🍺" },
@@ -223,7 +223,10 @@ const GIFTS = [
     { name: "Appareil à expresso automatique", price: 290, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Gourmands", icon: "☕" },
     { name: "Trottinette tout-terrain", price: 260, who: "ado", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🛴" },
     { name: "Séjour gastronomique étoilé", price: 350, who: "couple", occ: "anniversaire", swatch: "swatch-green", category: "Gourmands", icon: "🍽️" },
-    { name: "Casque de réalité virtuelle pro", price: 420, who: "jeune adulte", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🥽" }
+    { name: "Casque de réalité virtuelle pro", price: 420, who: "jeune adulte", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🥽" },
+
+    { name: "Kit de rasage traditionnel", price: 32, who: "adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Cocooning maison", icon: "🪒", gender: "Homme" },
+    { name: "Coffret barbe et entretien", price: 28, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Cocooning maison", icon: "🧔", gender: "Homme" }
   ];
 
 const CATEGORIES = [

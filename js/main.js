@@ -44,6 +44,7 @@
       card.dataset.who = gift.who;
       card.dataset.occ = gift.occ;
       card.dataset.category = gift.category;
+      card.dataset.gender = gift.gender || "Mixte";
       card.innerHTML = `
         <div class="gift-image ${gift.swatch}">
           <span class="gift-icon">${gift.icon}</span>
@@ -131,7 +132,7 @@
     const activeCategoryBadge = document.getElementById("active-category");
     const activeCategoryLabel = document.getElementById("active-category-label");
     const searchInput = document.getElementById("keyword-search");
-    const rows = ["budget", "who", "occ"];
+    const rows = ["budget", "who", "gender", "occ"];
     let activeCategory = null;
 
     const selectedByRow = row =>
