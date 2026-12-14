@@ -63,11 +63,25 @@
 
   const CATALOG_COUNT = GIFTS.length;
 
-  function buildGiftGrid() {
+  const FAVS_KEY = "cadeaupile:favs";
+
+  function loadFavs() {
+    try { return JSON.parse(localStorage.getItem(FAVS_KEY)) || {}; }
+    catch { return {}; }
+  }
+
+  function saveFavs(favs) {
+    try { localStorage.setItem(FAVS_KEY, JSON.stringify(favs)); }
+    catch { /* private browsing or storage disabled: favorites just won't persist */ }
+  }
+
+  function buildGiftGrid(openGiftModal) {
     const grid = document.getElementById("gift-grid");
     const frag = document.createDocumentFragment();
+    const favs = loadFavs();
 
     GIFTS.forEach((gift, i) => {
+      const isFav = favs[gift.name] ?? !!gift.fav;
       const card = document.createElement("article");
       card.className = "gift-card";
       card.dataset.budget = budgetBucket(gift.price);
@@ -77,7 +91,7 @@
       card.innerHTML = `
         <div class="gift-image ${gift.swatch}">
           <span class="ph-label">photo produit</span>
-          <button class="fav-btn${gift.fav ? " active" : ""}" aria-label="Ajouter aux favoris" aria-pressed="${gift.fav ? "true" : "false"}">♥</button>
+          <button class="fav-btn${isFav ? " active" : ""}" aria-label="Ajouter aux favoris" aria-pressed="${isFav ? "true" : "false"}">♥</button>
         </div>
         <div class="gift-body">
           <h3 class="gift-name">${gift.name}</h3>
@@ -93,7 +107,10 @@
       favBtn.addEventListener("click", () => {
         const active = favBtn.classList.toggle("active");
         favBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        favs[gift.name] = active;
+        saveFavs(favs);
       });
+      card.querySelector(".gift-cta").addEventListener("click", () => openGiftModal(gift));
       frag.appendChild(card);
     });
 
@@ -212,7 +229,51 @@
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
     });
 
+    document.getElementById("see-all-link").addEventListener("click", e => {
+      e.preventDefault();
+      document.querySelectorAll(".chip.selected").forEach(chip => {
+        chip.classList.remove("selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      setActiveCategory(null);
+      document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    });
+
     applyFilters();
+  }
+
+  function setupGiftModal() {
+    const overlay = document.getElementById("gift-modal");
+    const titleEl = document.getElementById("modal-title");
+    const priceEl = document.getElementById("modal-price");
+    const whoEl = document.getElementById("modal-who");
+    const occEl = document.getElementById("modal-occ");
+    const imageEl = document.getElementById("modal-image");
+    let lastFocused = null;
+
+    const close = () => {
+      overlay.style.display = "none";
+      if (lastFocused) lastFocused.focus();
+    };
+
+    const open = gift => {
+      lastFocused = document.activeElement;
+      titleEl.textContent = gift.name;
+      priceEl.textContent = `≈ ${gift.price} €`;
+      whoEl.textContent = gift.who;
+      occEl.textContent = gift.occ;
+      imageEl.className = `modal-image ${gift.swatch}`;
+      overlay.style.display = "flex";
+      document.getElementById("modal-close").focus();
+    };
+
+    overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+    document.getElementById("modal-close").addEventListener("click", close);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && overlay.style.display !== "none") close();
+    });
+
+    return open;
   }
 
   function setupNewsletterForm() {
@@ -227,7 +288,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    buildGiftGrid();
+    const openGiftModal = setupGiftModal();
+    buildGiftGrid(openGiftModal);
     buildCategoryGrid();
     setupHeaderShadow();
     setupMobileMenu();
