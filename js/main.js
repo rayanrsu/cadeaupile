@@ -136,7 +136,7 @@
     let activeCategory = null;
 
     const selectedByRow = row =>
-      Array.from(document.querySelectorAll(`.filter-row[data-row="${row}"] .chip.selected`))
+      Array.from(document.querySelectorAll(`.filter-chips[data-row="${row}"] .chip.selected`))
         .map(chip => chip.dataset.value);
 
     const setActiveCategory = category => {

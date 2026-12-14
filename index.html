@@ -61,9 +61,9 @@
 
     <div class="hero-row">
       <div class="filter-card">
-        <div class="filter-row" data-row="budget">
+        <div class="filter-row">
           <div class="filter-label">Mon budget</div>
-          <div class="filter-chips">
+          <div class="filter-chips" data-row="budget">
             <button class="chip" data-value="moins de 10 €">moins de 10 €</button>
             <button class="chip" data-value="10 à 20 €">10 à 20 €</button>
             <button class="chip" data-value="20 à 30 €">20 à 30 €</button>
@@ -75,9 +75,9 @@
           </div>
         </div>
 
-        <div class="filter-row" data-row="who">
+        <div class="filter-row">
           <div class="filter-label">Pour qui ?</div>
-          <div class="filter-chips">
+          <div class="filter-chips" data-row="who">
             <button class="chip" data-value="ado">ado</button>
             <button class="chip selected" data-value="jeune adulte" aria-pressed="true">jeune adulte</button>
             <button class="chip" data-value="adulte">adulte</button>
@@ -88,11 +88,7 @@
             <button class="chip" data-value="ami·e">ami·e</button>
             <button class="chip" data-value="soi-même">soi-même</button>
           </div>
-        </div>
-
-        <div class="filter-row" data-row="gender">
-          <div class="filter-label">Homme, femme...</div>
-          <div class="filter-chips">
+          <div class="filter-chips" data-row="gender" style="margin-top:10px">
             <button class="chip" data-value="Homme">Homme</button>
             <button class="chip" data-value="Femme">Femme</button>
             <button class="chip" data-value="Garçon">Garçon</button>
@@ -101,9 +97,9 @@
           </div>
         </div>
 
-        <div class="filter-row" data-row="occ">
+        <div class="filter-row">
           <div class="filter-label">L'occasion</div>
-          <div class="filter-chips">
+          <div class="filter-chips" data-row="occ">
             <button class="chip selected" data-value="anniversaire" aria-pressed="true">anniversaire</button>
             <button class="chip" data-value="Noël">Noël</button>
             <button class="chip" data-value="juste pour faire plaisir">juste pour faire plaisir</button>
