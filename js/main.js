@@ -1,13 +1,48 @@
 (() => {
   const GIFTS = [
-    { name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan" },
+    { name: "Bougie parfumée artisanale", price: 9, who: "collègue", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
+    { name: "Chaussettes à motifs rigolotes", price: 8, who: "ado", occ: "anniversaire", swatch: "swatch-green" },
+    { name: "Porte-clés gravé sur mesure", price: 7, who: "couple", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Tablette de chocolat grand cru", price: 6, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
+    { name: "Carnet de notes en cuir", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
+    { name: "Petit jeu de cartes à collectionner", price: 8, who: "enfant", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Coffret de savons artisanaux", price: 9, who: "adulte", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Marque-pages en bois gravé", price: 6, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green" },
+    { name: "Sachet découverte de thés du monde", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-pink" },
+
     { name: "Coffret dégustation de thés", price: 28, who: "adulte", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Mini imprimante photo", price: 62, who: "ado", occ: "Noël", swatch: "swatch-pink", fav: true },
-    { name: "Plaid en grosse maille", price: 39, who: "couple", occ: "Noël", swatch: "swatch-tan" },
-    { name: "Carnet de croquis premium", price: 22, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green" },
-    { name: "Enceinte portable étanche", price: 55, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Carnet de croquis premium", price: 22, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-pink" },
     { name: "Kit plantes aromatiques d'intérieur", price: 24, who: "collègue", occ: "crémaillère", swatch: "swatch-green" },
-    { name: "Jeu de société pour soirées", price: 32, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan" }
+    { name: "Jeu de société format poche", price: 18, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
+    { name: "Gourde isotherme", price: 19, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Plaid polaire", price: 25, who: "couple", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Puzzle 1000 pièces", price: 16, who: "adulte", occ: "Noël", swatch: "swatch-green" },
+    { name: "Kit de café de spécialité", price: 26, who: "adulte", occ: "crémaillère", swatch: "swatch-tan" },
+    { name: "Bougie de luxe au parfum boisé", price: 24, who: "couple", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Écouteurs filaires haute qualité", price: 20, who: "ado", occ: "anniversaire", swatch: "swatch-green" },
+    { name: "Roman best-seller du moment", price: 14, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan" },
+    { name: "Kit de bricolage bois à monter", price: 23, who: "enfant", occ: "Noël", swatch: "swatch-pink" },
+    { name: "Jeu de construction en briques", price: 29, who: "enfant", occ: "anniversaire", swatch: "swatch-green" },
+
+    { name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", fav: true },
+    { name: "Plaid en grosse maille", price: 39, who: "couple", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Jeu de société pour soirées", price: 32, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-pink" },
+    { name: "Lampe d'ambiance connectée", price: 36, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-pink" },
+    { name: "Kit à cocktails maison", price: 34, who: "couple", occ: "anniversaire", swatch: "swatch-green" },
+    { name: "Coffret dégustation bières artisanales", price: 38, who: "adulte", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Mini four à raclette", price: 42, who: "couple", occ: "crémaillère", swatch: "swatch-pink" },
+    { name: "Sac à dos citadin", price: 45, who: "jeune adulte", occ: "Noël", swatch: "swatch-green" },
+    { name: "Coffret massage duo", price: 48, who: "couple", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Trottinette pliable enfant", price: 49, who: "enfant", occ: "anniversaire", swatch: "swatch-green" },
+
+    { name: "Mini imprimante photo", price: 62, who: "ado", occ: "Noël", swatch: "swatch-pink" },
+    { name: "Enceinte portable étanche", price: 55, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink" },
+    { name: "Casque à réduction de bruit", price: 89, who: "jeune adulte", occ: "Noël", swatch: "swatch-tan" },
+    { name: "Coffret spa et soins", price: 65, who: "adulte", occ: "anniversaire", swatch: "swatch-green" },
+    { name: "Machine à café à capsules", price: 79, who: "couple", occ: "crémaillère", swatch: "swatch-tan" },
+    { name: "Tablette graphique débutant", price: 72, who: "ado", occ: "Noël", swatch: "swatch-pink" },
+    { name: "Vélo d'appartement pliable", price: 110, who: "adulte", occ: "Noël", swatch: "swatch-green" },
+    { name: "Montre connectée basique", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan" }
   ];
 
   function budgetBucket(price) {
@@ -26,7 +61,7 @@
     { name: "Petit prix, grand effet", swatch: "cat-swatch-6" }
   ];
 
-  const CATALOG_COUNT = 142;
+  const CATALOG_COUNT = GIFTS.length;
 
   function buildGiftGrid() {
     const grid = document.getElementById("gift-grid");
@@ -118,14 +153,9 @@
       Array.from(document.querySelectorAll(`.filter-row[data-row="${row}"] .chip.selected`))
         .map(chip => chip.dataset.value);
 
-    const updateResultLine = nSel => {
-      resultLine.textContent = nSel > 0
-        ? `${CATALOG_COUNT} idées dans notre catalogue · ${nSel} filtres actifs`
-        : `${CATALOG_COUNT} idées dans notre catalogue`;
-    };
-
     const applyFilters = () => {
       const selections = rows.map(row => ({ row, values: selectedByRow(row) }));
+      const nSel = selections.reduce((total, { values }) => total + values.length, 0);
       let visibleCount = 0;
 
       document.querySelectorAll(".gift-card").forEach(card => {
@@ -137,13 +167,16 @@
       });
 
       emptyState.style.display = visibleCount === 0 ? "" : "none";
+      const verb = visibleCount > 1 ? "correspondent" : "correspond";
+      resultLine.textContent = nSel > 0
+        ? `${CATALOG_COUNT} idées dans notre catalogue · ${visibleCount} ${verb} à tes filtres`
+        : `${CATALOG_COUNT} idées dans notre catalogue`;
     };
 
     document.querySelectorAll(".chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const selected = chip.classList.toggle("selected");
         chip.setAttribute("aria-pressed", selected ? "true" : "false");
-        updateResultLine(document.querySelectorAll(".chip.selected").length);
         applyFilters();
       });
     });
@@ -152,7 +185,6 @@
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
     });
 
-    updateResultLine(document.querySelectorAll(".chip.selected").length);
     applyFilters();
   }
 
