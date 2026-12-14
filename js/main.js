@@ -42,7 +42,46 @@
     { name: "Machine à café à capsules", price: 79, who: "couple", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands", icon: "☕" },
     { name: "Tablette graphique débutant", price: 72, who: "ado", occ: "Noël", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🎨" },
     { name: "Vélo d'appartement pliable", price: 110, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "🚴" },
-    { name: "Montre connectée basique", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Tech & gadgets", icon: "⌚" }
+    { name: "Montre connectée basique", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Tech & gadgets", icon: "⌚" },
+
+    { name: "Stickers rétro à collectionner", price: 5, who: "enfant", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers", icon: "🏷️" },
+    { name: "Mini loupe de poche vintage", price: 8, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Créatifs & DIY", icon: "🔍" },
+    { name: "Tablette de chocolat épicée", price: 7, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Gourmands", icon: "🌶️" },
+    { name: "Mini carnet pop-up", price: 9, who: "enfant", occ: "anniversaire", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "📔" },
+    { name: "Infusion bio en vrac", price: 8, who: "collègue", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands", icon: "🌼" },
+    { name: "Porte-savon en céramique", price: 9, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison", icon: "🧴" },
+    { name: "Mini plante grasse en pot", price: 6, who: "collègue", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Cocooning maison", icon: "🪴" },
+    { name: "Dé à jouer géant en bois", price: 9, who: "enfant", occ: "anniversaire", swatch: "swatch-tan", category: "Pour les gamers", icon: "🎲" },
+
+    { name: "Kit de thé glacé maison", price: 17, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands", icon: "🧊" },
+    { name: "Coussin brodé personnalisable", price: 24, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Cocooning maison", icon: "🛋️" },
+    { name: "Mini aquarium de bureau", price: 26, who: "collègue", occ: "crémaillère", swatch: "swatch-tan", category: "Cocooning maison", icon: "🐠" },
+    { name: "Jeu de fléchettes magnétiques", price: 19, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers", icon: "🎯" },
+    { name: "Kit de peinture par numéros", price: 22, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🖼️" },
+    { name: "Coffret chocolats fins", price: 20, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Gourmands", icon: "🍬" },
+    { name: "Lampe de chevet tactile", price: 28, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-green", category: "Tech & gadgets", icon: "💡" },
+    { name: "Jeu de cartes à gratter \"défis\"", price: 15, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers", icon: "🃏" },
+    { name: "Mug thermique à infuseur", price: 18, who: "collègue", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Gourmands", icon: "☕" },
+    { name: "Kit de calligraphie débutant", price: 21, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🖋️" },
+    { name: "Housse de coussin en velours", price: 16, who: "couple", occ: "crémaillère", swatch: "swatch-pink", category: "Cocooning maison", icon: "🛋️" },
+
+    { name: "Enceinte Bluetooth avec veilleuse", price: 38, who: "enfant", occ: "anniversaire", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🔊" },
+    { name: "Set de couteaux de cuisine", price: 44, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands", icon: "🔪" },
+    { name: "Kit de brassage de bière maison", price: 46, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Gourmands", icon: "🍺" },
+    { name: "Chargeur sans fil design", price: 32, who: "jeune adulte", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🔌" },
+    { name: "Peluche géante", price: 35, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers", icon: "🧸" },
+    { name: "Plaid chauffant USB", price: 42, who: "couple", occ: "Noël", swatch: "swatch-pink", category: "Cocooning maison", icon: "🔥" },
+    { name: "Jeu de société coopératif", price: 36, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Pour les gamers", icon: "🎲" },
+    { name: "Kit de jardinage complet", price: 33, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison", icon: "🌱" },
+    { name: "Trousse de maquillage pro", price: 40, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "💄" },
+
+    { name: "Appareil à pain maison", price: 65, who: "couple", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands", icon: "🍞" },
+    { name: "Trottinette électrique enfant", price: 95, who: "enfant", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "🛴" },
+    { name: "Robot aspirateur compact", price: 120, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🤖" },
+    { name: "Hamac de voyage", price: 58, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🏕️" },
+    { name: "Liseuse numérique", price: 99, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "📱" },
+    { name: "Coffret œnologie découverte", price: 68, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Gourmands", icon: "🍷" },
+    { name: "Table de massage pliante", price: 85, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "💆" }
   ];
 
   function budgetBucket(price) {
