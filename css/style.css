@@ -221,7 +221,8 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .xmas-text { margin: 0; font-size: 17px; font-weight: 700; }
 .xmas-actions { display: flex; align-items: center; gap: 14px; }
 .xmas-cta {
-  flex: none; border: 0; border-radius: 999px; padding: 11px 22px; font-size: 15px; font-weight: 700;
+  flex: none; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 999px; padding: 0 22px; font-size: 15px; font-weight: 700;
   background: #fff; color: #1E5631; cursor: pointer; transition: background .15s;
 }
 .xmas-cta:hover { background: #EDF4EE; }
@@ -305,6 +306,7 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .modal {
   position: relative; width: 100%; max-width: 400px; background: #fff; border-radius: 16px;
   padding: 24px; box-shadow: 0 24px 64px -16px rgba(31, 29, 27, .4);
+  max-height: calc(100vh - 40px); overflow-y: auto; -webkit-overflow-scrolling: touch;
 }
 .modal-close {
   position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 999px; border: 0;
