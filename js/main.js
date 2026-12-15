@@ -31,15 +31,21 @@
     catch { /* private browsing or storage disabled: favorites just won't persist */ }
   }
 
+  const sharedFavParam = new URLSearchParams(location.search).get("favs");
+  const sharedFavIndices = sharedFavParam
+    ? new Set(sharedFavParam.split(",").map(Number).filter(n => Number.isInteger(n)))
+    : null;
+
   function buildGiftGrid(openGiftModal) {
     const grid = document.getElementById("gift-grid");
     const frag = document.createDocumentFragment();
     const favs = loadFavs();
 
     GIFTS.forEach((gift, i) => {
-      const isFav = favs[gift.name] ?? !!gift.fav;
+      const isFav = sharedFavIndices ? sharedFavIndices.has(i) : (favs[gift.name] ?? !!gift.fav);
       const card = document.createElement("article");
       card.className = "gift-card";
+      card.dataset.index = i;
       card.dataset.budget = budgetBucket(gift.price);
       card.dataset.who = gift.who;
       card.dataset.occ = gift.occ;
@@ -136,6 +142,7 @@
     const searchInput = document.getElementById("keyword-search");
     const seeAllLink = document.getElementById("see-all-link");
     const favoritesToggle = document.getElementById("favorites-toggle");
+    const shareFavoritesBtn = document.getElementById("share-favorites");
     const rows = ["budget", "who", "gender", "occ"];
     const PREVIEW_LIMIT = 6;
     let activeCategory = null;
@@ -229,9 +236,22 @@
     favoritesToggle.addEventListener("click", () => {
       favoritesOnly = !favoritesOnly;
       favoritesToggle.setAttribute("aria-pressed", favoritesOnly ? "true" : "false");
+      shareFavoritesBtn.style.display = favoritesOnly ? "" : "none";
       showAll = false;
       applyFilters();
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    });
+
+    shareFavoritesBtn.addEventListener("click", () => {
+      const indices = Array.from(document.querySelectorAll('.gift-card[data-fav="true"]'))
+        .map(card => card.dataset.index);
+      if (!indices.length) return;
+      const url = `${location.origin}${location.pathname}?favs=${indices.join(",")}`;
+      const original = shareFavoritesBtn.textContent;
+      navigator.clipboard.writeText(url)
+        .then(() => { shareFavoritesBtn.textContent = "Lien copié ✓"; })
+        .catch(() => { shareFavoritesBtn.textContent = url; })
+        .finally(() => { setTimeout(() => { shareFavoritesBtn.textContent = original; }, 2500); });
     });
 
     document.addEventListener("cadeaupile:favchange", () => applyFilters());
@@ -245,6 +265,17 @@
       showAll = true;
       applyFilters();
     });
+
+    if (sharedFavIndices) {
+      document.querySelectorAll(".chip.selected").forEach(chip => {
+        chip.classList.remove("selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      favoritesOnly = true;
+      favoritesToggle.setAttribute("aria-pressed", "true");
+      shareFavoritesBtn.style.display = "none";
+      document.getElementById("shared-favorites-banner").style.display = "";
+    }
 
     applyFilters();
   }
@@ -367,5 +398,13 @@
     setupFilters();
     setupProposerForm();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
+
+    const dismissBanner = document.getElementById("dismiss-shared-banner");
+    dismissBanner.addEventListener("click", () => {
+      document.getElementById("shared-favorites-banner").style.display = "none";
+    });
+    if (sharedFavIndices) {
+      document.getElementById("idees").scrollIntoView();
+    }
   });
 })();

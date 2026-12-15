@@ -154,12 +154,18 @@
       <h2 class="section-title">Idées populaires en ce moment</h2>
       <div class="section-head-links">
         <button type="button" class="section-link favorites-toggle" id="favorites-toggle" aria-pressed="false">♥ Mes favoris</button>
+        <button type="button" class="section-link" id="share-favorites" style="display:none">Partager →</button>
         <a href="#idees" class="section-link" id="see-all-link">Tout voir →</a>
       </div>
     </div>
 
     <div class="search-row">
       <input type="search" id="keyword-search" class="search-input" placeholder="Chercher un mot-clé (ex. thé, enfant, connecté…)" aria-label="Rechercher une idée par mot-clé">
+    </div>
+
+    <div class="shared-banner" id="shared-favorites-banner" style="display:none">
+      <span>👀 Tu regardes une liste de favoris partagée par quelqu'un — pas forcément les tiens.</span>
+      <button type="button" id="dismiss-shared-banner" aria-label="Fermer">✕</button>
     </div>
 
     <div class="active-category" id="active-category" style="display:none">
