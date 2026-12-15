@@ -255,6 +255,8 @@
     const amazonLink = document.getElementById("modal-buy-amazon");
     const storeLink = document.getElementById("modal-buy-store");
     const shoppingLink = document.getElementById("modal-buy-shopping");
+    const similarWrap = document.getElementById("modal-similar");
+    const similarList = document.getElementById("modal-similar-list");
     let lastFocused = null;
 
     const close = () => {
@@ -277,6 +279,27 @@
       const store = CATEGORY_STORES[gift.category];
       storeLink.textContent = store.name;
       storeLink.href = `https://www.google.com/search?q=${encodeURIComponent("site:" + store.domain + " " + gift.name)}`;
+
+      const similar = GIFTS
+        .filter(g => g.category === gift.category && g.name !== gift.name)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      similarList.innerHTML = "";
+      similar.forEach(g => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "modal-similar-item";
+        item.innerHTML = `
+          <span class="modal-similar-icon">${g.icon}</span>
+          <span class="modal-similar-name">${g.name}</span>
+          <span class="modal-similar-price">≈ ${g.price} €</span>
+        `;
+        parseEmoji(item.querySelector(".modal-similar-icon"));
+        item.addEventListener("click", () => open(g));
+        similarList.appendChild(item);
+      });
+      similarWrap.style.display = similar.length ? "" : "none";
+
       overlay.style.display = "flex";
       document.getElementById("modal-close").focus();
     };
