@@ -400,6 +400,29 @@
     });
   }
 
+  function setupChristmasBanner() {
+    const banner = document.getElementById("xmas-banner");
+    if (!banner) return;
+    const DISMISS_KEY = "cadeaupile:dismissXmasBanner2026";
+    try {
+      if (localStorage.getItem(DISMISS_KEY)) banner.style.display = "none";
+    } catch { /* private browsing: banner just won't remember being dismissed */ }
+
+    document.getElementById("xmas-cta").addEventListener("click", () => {
+      document.querySelectorAll('.filter-chips[data-row="occ"] .chip.selected').forEach(chip => {
+        if (chip.dataset.value !== "Noël") chip.click();
+      });
+      const noelChip = document.querySelector('.filter-chips[data-row="occ"] .chip[data-value="Noël"]');
+      if (noelChip && !noelChip.classList.contains("selected")) noelChip.click();
+      document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("xmas-dismiss").addEventListener("click", () => {
+      banner.style.display = "none";
+      try { localStorage.setItem(DISMISS_KEY, "1"); } catch { /* ignore */ }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const openGiftModal = setupGiftModal();
     buildGiftGrid(openGiftModal);
@@ -408,6 +431,7 @@
     setupMobileMenu();
     setupFilters();
     setupProposerForm();
+    setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
 
     const dismissBanner = document.getElementById("dismiss-shared-banner");
