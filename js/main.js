@@ -36,6 +36,9 @@
     ? new Set(sharedFavParam.split(",").map(Number).filter(n => Number.isInteger(n)))
     : null;
 
+  const catParam = new URLSearchParams(location.search).get("cat");
+  const initialCategory = catParam && CATEGORIES.some(c => c.name === catParam) ? catParam : null;
+
   function buildGiftGrid(openGiftModal) {
     const grid = document.getElementById("gift-grid");
     const frag = document.createDocumentFragment();
@@ -89,7 +92,7 @@
 
     CATEGORIES.forEach(cat => {
       const tile = document.createElement("a");
-      tile.href = "#idees";
+      tile.href = CATEGORY_PAGES[cat.name] || "#idees";
       tile.className = "cat-tile";
       tile.dataset.category = cat.name;
       tile.innerHTML = `
@@ -277,7 +280,15 @@
       document.getElementById("shared-favorites-banner").style.display = "";
     }
 
-    applyFilters();
+    if (initialCategory) {
+      document.querySelectorAll(".chip.selected").forEach(chip => {
+        chip.classList.remove("selected");
+        chip.setAttribute("aria-pressed", "false");
+      });
+      setActiveCategory(initialCategory);
+    } else {
+      applyFilters();
+    }
   }
 
   function setupGiftModal() {
@@ -403,7 +414,7 @@
     dismissBanner.addEventListener("click", () => {
       document.getElementById("shared-favorites-banner").style.display = "none";
     });
-    if (sharedFavIndices) {
+    if (sharedFavIndices || initialCategory) {
       document.getElementById("idees").scrollIntoView();
     }
   });

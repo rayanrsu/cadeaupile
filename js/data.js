@@ -360,3 +360,12 @@ const CATEGORY_STORES = {
   "Cocooning maison": { name: "Maisons du Monde", domain: "maisonsdumonde.com" },
   "Petit prix, grand effet": { name: "Action", domain: "action.com" }
 };
+
+const CATEGORY_PAGES = {
+  "Tech & gadgets": "categorie-tech-et-gadgets.html",
+  "Pour les gamers": "categorie-pour-les-gamers.html",
+  "Créatifs & DIY": "categorie-creatifs-et-diy.html",
+  "Gourmands": "categorie-gourmands.html",
+  "Cocooning maison": "categorie-cocooning-maison.html",
+  "Petit prix, grand effet": "categorie-petit-prix.html"
+};
