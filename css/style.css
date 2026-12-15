@@ -31,6 +31,13 @@ button { font-family: inherit; }
 
 img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--primary); color: #fff; padding: 12px 20px; border-radius: 8px;
+  font-weight: 600; font-size: 14.5px; text-decoration: none; transition: top .15s;
+}
+.skip-link:focus { top: 12px; }
+
 /* Header */
 .site-header {
   position: sticky;
