@@ -195,9 +195,9 @@
   <div class="newsletter-inner">
     <h2 class="newsletter-title">Une nouvelle sélection chaque semaine</h2>
     <p class="newsletter-sub">Reçois 5 idées de cadeaux triées sur le volet, tous les vendredis.</p>
-    <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="nl-bot-field">
-      <input type="hidden" name="form-name" value="newsletter">
-      <p class="hp-field"><label>Ne pas remplir : <input name="nl-bot-field"></label></p>
+    <form class="newsletter-form" id="newsletter-form" method="POST" action="https://formspree.io/f/xdezzwad">
+      <input type="hidden" name="_subject" value="CadeauPile — nouvelle inscription newsletter">
+      <p class="hp-field" aria-hidden="true"><label>Ne pas remplir : <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <input type="email" required name="email" placeholder="ton@email.fr" aria-label="Adresse e-mail" class="newsletter-input">
       <button type="submit" class="newsletter-btn">Je m'abonne</button>
     </form>
@@ -211,9 +211,9 @@
       <h2 class="section-title">Propose une idée de cadeau</h2>
       <p class="proposer-sub">Tu as trouvé un cadeau qui tombe toujours juste ? Partage-le, on l'ajoutera peut-être au catalogue.</p>
 
-      <form name="proposition-cadeau" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="proposer-form">
-        <input type="hidden" name="form-name" value="proposition-cadeau">
-        <p class="hp-field"><label>Ne pas remplir : <input name="bot-field"></label></p>
+      <form method="POST" action="https://formspree.io/f/xdezzwad" id="proposer-form">
+        <input type="hidden" name="_subject" value="CadeauPile — nouvelle idée proposée">
+        <p class="hp-field" aria-hidden="true"><label>Ne pas remplir : <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="form-row">
           <label for="p-idee">Ton idée de cadeau *</label>

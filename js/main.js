@@ -280,8 +280,7 @@
       errorEl.style.display = "none";
       submitBtn.disabled = true;
 
-      const body = new URLSearchParams(new FormData(form)).toString();
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body })
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
         .then(res => {
           if (!res.ok) throw new Error("network");
           form.style.display = "none";
@@ -305,8 +304,7 @@
       if (!input.value) return;
       submitBtn.disabled = true;
 
-      const body = new URLSearchParams(new FormData(form)).toString();
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body })
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
         .then(res => {
           if (!res.ok) throw new Error("network");
           form.style.display = "none";
