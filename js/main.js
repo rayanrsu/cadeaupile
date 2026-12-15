@@ -427,6 +427,7 @@
   function setupChristmasBanner() {
     const banner = document.getElementById("xmas-banner");
     if (!banner) return;
+    if (new Date() >= new Date(2026, 11, 26)) { banner.style.display = "none"; return; }
     parseEmoji(banner.querySelector(".xmas-text"));
     const DISMISS_KEY = "cadeaupile:dismissXmasBanner2026";
     try {
