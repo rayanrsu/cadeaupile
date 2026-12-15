@@ -45,6 +45,7 @@
       card.dataset.occ = gift.occ;
       card.dataset.category = gift.category;
       card.dataset.gender = gift.gender || "Mixte";
+      card.dataset.fav = isFav ? "true" : "false";
       card.innerHTML = `
         <div class="gift-image ${gift.swatch}">
           <span class="gift-icon">${gift.icon}</span>
@@ -64,8 +65,10 @@
       favBtn.addEventListener("click", () => {
         const active = favBtn.classList.toggle("active");
         favBtn.setAttribute("aria-pressed", active ? "true" : "false");
+        card.dataset.fav = active ? "true" : "false";
         favs[gift.name] = active;
         saveFavs(favs);
+        document.dispatchEvent(new Event("cadeaupile:favchange"));
       });
       card.querySelector(".gift-cta").addEventListener("click", () => openGiftModal(gift));
       parseEmoji(card.querySelector(".gift-icon"));
@@ -133,10 +136,12 @@
     const activeCategoryLabel = document.getElementById("active-category-label");
     const searchInput = document.getElementById("keyword-search");
     const seeAllLink = document.getElementById("see-all-link");
+    const favoritesToggle = document.getElementById("favorites-toggle");
     const rows = ["budget", "who", "gender", "occ"];
     const PREVIEW_LIMIT = 6;
     let activeCategory = null;
     let showAll = false;
+    let favoritesOnly = false;
 
     const selectedByRow = row =>
       Array.from(document.querySelectorAll(`.filter-chips[data-row="${row}"] .chip.selected`))
@@ -165,7 +170,8 @@
         const matchesCategory = !activeCategory || card.dataset.category === activeCategory;
         const matchesKeyword = !keyword
           || normalizeText(card.querySelector(".gift-name").textContent).includes(keyword);
-        return matchesChips && matchesCategory && matchesKeyword;
+        const matchesFavorites = !favoritesOnly || card.dataset.fav === "true";
+        return matchesChips && matchesCategory && matchesKeyword && matchesFavorites;
       });
 
       const visibleCount = matchingCards.length;
@@ -177,6 +183,11 @@
       seeAllLink.style.display = hasMore ? "" : "none";
 
       emptyState.style.display = visibleCount === 0 ? "" : "none";
+      if (visibleCount === 0) {
+        emptyState.textContent = favoritesOnly
+          ? "Tu n'as pas encore de favoris — clique sur le ♥ d'une idée pour l'ajouter ici."
+          : "Aucune idée ne correspond à ces filtres pour l'instant — essaie d'en retirer un.";
+      }
       const verb = visibleCount > 1 ? "correspondent" : "correspond";
       const shownNote = hasMore ? ` (${shownCount} affichées)` : "";
       const base = nSel > 0
@@ -209,6 +220,16 @@
     });
 
     searchInput.addEventListener("input", () => { showAll = false; applyFilters(); });
+
+    favoritesToggle.addEventListener("click", () => {
+      favoritesOnly = !favoritesOnly;
+      favoritesToggle.setAttribute("aria-pressed", favoritesOnly ? "true" : "false");
+      showAll = false;
+      applyFilters();
+      document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.addEventListener("cadeaupile:favchange", () => applyFilters());
 
     document.querySelector(".cta-btn").addEventListener("click", () => {
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });

@@ -175,6 +175,9 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 }
 .section-title { font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -.7px; margin: 0; }
 .section-link { font-size: 15px; font-weight: 600; }
+.section-head-links { display: flex; align-items: center; gap: 20px; }
+.favorites-toggle { background: none; border: 0; cursor: pointer; font-family: inherit; color: var(--primary); }
+.favorites-toggle[aria-pressed="true"] { text-decoration: underline; }
 
 /* Gift grid */
 .search-row { margin-bottom: clamp(16px, 2vw, 24px); }
