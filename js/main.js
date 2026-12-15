@@ -40,8 +40,8 @@
   const initialCategory = catParam && CATEGORIES.some(c => c.name === catParam) ? catParam : null;
 
   const giftParam = new URLSearchParams(location.search).get("gift");
-  const initialGiftIndex = giftParam !== null && /^\d+$/.test(giftParam) && GIFTS[Number(giftParam)]
-    ? Number(giftParam)
+  const initialGift = giftParam !== null && /^\d+$/.test(giftParam)
+    ? GIFTS.find(g => g.id === Number(giftParam)) || null
     : null;
 
   function buildGiftGrid(openGiftModal) {
@@ -49,11 +49,11 @@
     const frag = document.createDocumentFragment();
     const favs = loadFavs();
 
-    GIFTS.forEach((gift, i) => {
-      const isFav = sharedFavIndices ? sharedFavIndices.has(i) : (favs[gift.name] ?? !!gift.fav);
+    GIFTS.forEach(gift => {
+      const isFav = sharedFavIndices ? sharedFavIndices.has(gift.id) : (favs[gift.name] ?? !!gift.fav);
       const card = document.createElement("article");
       card.className = "gift-card";
-      card.dataset.index = i;
+      card.dataset.index = gift.id;
       card.dataset.budget = budgetBucket(gift.price);
       card.dataset.who = gift.who;
       card.dataset.occ = gift.occ;
@@ -370,9 +370,7 @@
     document.getElementById("modal-close").addEventListener("click", close);
     shareBtn.addEventListener("click", () => {
       if (!currentGift) return;
-      const index = GIFTS.indexOf(currentGift);
-      if (index === -1) return;
-      const url = `${location.origin}${location.pathname}?gift=${index}#idees`;
+      const url = `${location.origin}${location.pathname}?gift=${currentGift.id}#idees`;
       const original = shareBtn.textContent;
       navigator.clipboard.writeText(url)
         .then(() => {
@@ -481,9 +479,9 @@
       openGiftModal(gift);
     });
 
-    if (initialGiftIndex !== null) {
+    if (initialGift) {
       document.getElementById("idees").scrollIntoView();
-      openGiftModal(GIFTS[initialGiftIndex]);
+      openGiftModal(initialGift);
     }
   });
 })();
