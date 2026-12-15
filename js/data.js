@@ -1,5 +1,5 @@
 const GIFTS = [
-    // ===== Pour les gamers (55) =====
+    // ===== Pour les gamers (64) =====
     { id: 5, name: "Petit jeu de cartes à collectionner", price: 8, who: "enfant", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers", icon: "🃏" },
     { id: 12, name: "Jeu de société format poche", price: 18, who: "couple", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Pour les gamers", icon: "🎲" },
     { id: 15, name: "Puzzle 1000 pièces", price: 16, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers", icon: "🧩" },
@@ -55,8 +55,17 @@ const GIFTS = [
     { id: 357, name: "Jeu de quiz culture générale", price: 17, who: "collègue", occ: "remerciement", swatch: "swatch-tan", category: "Pour les gamers", icon: "❓" },
     { id: 358, name: "Volant de course pour console", price: 85, who: "jeune adulte", occ: "Noël", swatch: "swatch-green", category: "Pour les gamers", icon: "🏎️" },
     { id: 359, name: "Boîte de jeu d'enquête coopératif", price: 33, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers", icon: "🔍" },
+    { id: 400, name: "Jeu d'adresse type Jenga géant", price: 24, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Pour les gamers", icon: "🪵" },
+    { id: 401, name: "Tapis de jeu de plateau réversible", price: 19, who: "couple", occ: "crémaillère", swatch: "swatch-green", category: "Pour les gamers", icon: "🗺️" },
+    { id: 402, name: "Manga en coffret collector", price: 29, who: "ado", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers", icon: "📚" },
+    { id: 403, name: "Figurine Funko Pop édition limitée", price: 16, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Pour les gamers", icon: "🧍" },
+    { id: 404, name: "Jeu de société d'ambiance entre amis", price: 22, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Pour les gamers", icon: "🍻" },
+    { id: 405, name: "Console rétro portable", price: 65, who: "ado", occ: "Noël", swatch: "swatch-pink", category: "Pour les gamers", icon: "🎮" },
+    { id: 406, name: "Jeu de construction robotique", price: 48, who: "enfant", occ: "Noël", swatch: "swatch-tan", category: "Pour les gamers", icon: "🤖" },
+    { id: 407, name: "Cartes à jouer luxe gravées", price: 18, who: "adulte", occ: "anniversaire", swatch: "swatch-green", category: "Pour les gamers", icon: "🃏" },
+    { id: 408, name: "Casque audio gaming filaire léger", price: 32, who: "ado", occ: "anniversaire", swatch: "swatch-pink", category: "Pour les gamers", icon: "🎧" },
 
-    // ===== Cocooning maison (79) =====
+    // ===== Cocooning maison (87) =====
     { id: 0, name: "Bougie parfumée artisanale", price: 9, who: "collègue", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Cocooning maison", icon: "🕯️" },
     { id: 6, name: "Coffret de savons artisanaux", price: 9, who: "adulte", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "🧼" },
     { id: 11, name: "Kit plantes aromatiques d'intérieur", price: 24, who: "collègue", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison", icon: "🌿" },
@@ -136,8 +145,16 @@ const GIFTS = [
     { id: 364, name: "Kit de jardinage d'intérieur", price: 26, who: "collègue", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison", icon: "🪴" },
     { id: 365, name: "Peignoir moelleux en coton", price: 38, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Cocooning maison", icon: "🧥" },
     { id: 366, name: "Coussin cervical voyage", price: 16, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Cocooning maison", icon: "💤" },
+    { id: 409, name: "Kit de yoga complet", price: 45, who: "adulte", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "🧘" },
+    { id: 410, name: "Humidificateur d'air design", price: 39, who: "parent", occ: "crémaillère", swatch: "swatch-green", category: "Cocooning maison", icon: "💧" },
+    { id: 411, name: "Set de linge de toilette brodé", price: 32, who: "parent", occ: "crémaillère", swatch: "swatch-pink", category: "Cocooning maison", icon: "🧺" },
+    { id: 412, name: "Chaise de bureau ergonomique", price: 180, who: "adulte", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "🪑" },
+    { id: 413, name: "Kit de bien-être sommeil", price: 28, who: "collègue", occ: "remerciement", swatch: "swatch-green", category: "Cocooning maison", icon: "😴" },
+    { id: 414, name: "Panier de rangement en osier", price: 22, who: "parent", occ: "crémaillère", swatch: "swatch-pink", category: "Cocooning maison", icon: "🗄️" },
+    { id: 415, name: "Coussin photo personnalisé", price: 24, who: "parent", occ: "Noël", swatch: "swatch-tan", category: "Cocooning maison", icon: "🖼️" },
+    { id: 416, name: "Diffuseur de brume nocturne", price: 36, who: "couple", occ: "Noël", swatch: "swatch-green", category: "Cocooning maison", icon: "🌙" },
 
-    // ===== Gourmands (79) =====
+    // ===== Gourmands (87) =====
     { id: 3, name: "Tablette de chocolat grand cru", price: 6, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Gourmands", icon: "🍫" },
     { id: 8, name: "Sachet découverte de thés du monde", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-pink", category: "Gourmands", icon: "🍵" },
     { id: 9, name: "Coffret dégustation de thés", price: 28, who: "adulte", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands", icon: "🫖" },
@@ -217,8 +234,16 @@ const GIFTS = [
     { id: 371, name: "Coffret dégustation de vins", price: 45, who: "couple", occ: "Noël", swatch: "swatch-pink", category: "Gourmands", icon: "🍷" },
     { id: 372, name: "Bocal de cookies à préparer", price: 13, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-tan", category: "Gourmands", icon: "🍪" },
     { id: 373, name: "Cafetière à piston design", price: 29, who: "parent", occ: "crémaillère", swatch: "swatch-green", category: "Gourmands", icon: "☕" },
+    { id: 417, name: "Coffret de confitures artisanales", price: 19, who: "parent", occ: "remerciement", swatch: "swatch-pink", category: "Gourmands", icon: "🍓" },
+    { id: 418, name: "Set à fondue savoyarde", price: 55, who: "couple", occ: "Noël", swatch: "swatch-tan", category: "Gourmands", icon: "🧀" },
+    { id: 419, name: "Kit de cocktails à préparer", price: 34, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-green", category: "Gourmands", icon: "🍹" },
+    { id: 420, name: "Coffret snacks apéritifs du monde", price: 22, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Gourmands", icon: "🥨" },
+    { id: 421, name: "Plateau à fromages en bois", price: 28, who: "parent", occ: "crémaillère", swatch: "swatch-tan", category: "Gourmands", icon: "🧀" },
+    { id: 422, name: "Machine à glaçons à la demande", price: 58, who: "couple", occ: "Noël", swatch: "swatch-green", category: "Gourmands", icon: "🧊" },
+    { id: 423, name: "Kit de dégustation de café glacé", price: 21, who: "collègue", occ: "remerciement", swatch: "swatch-pink", category: "Gourmands", icon: "🧋" },
+    { id: 424, name: "Panier pique-nique complet", price: 42, who: "couple", occ: "anniversaire", swatch: "swatch-tan", category: "Gourmands", icon: "🧺" },
 
-    // ===== Créatifs & DIY (53) =====
+    // ===== Créatifs & DIY (62) =====
     { id: 4, name: "Carnet de notes en cuir", price: 9, who: "collègue", occ: "crémaillère", swatch: "swatch-green", category: "Créatifs & DIY", icon: "📓" },
     { id: 7, name: "Marque-pages en bois gravé", price: 6, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🔖" },
     { id: 10, name: "Carnet de croquis premium", price: 22, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "✏️" },
@@ -272,8 +297,17 @@ const GIFTS = [
     { id: 381, name: "Set de tampons et encreurs", price: 10, who: "collègue", occ: "remerciement", swatch: "swatch-tan", category: "Créatifs & DIY", icon: "🖋️" },
     { id: 382, name: "Kit de fabrication de terrariums", price: 25, who: "couple", occ: "crémaillère", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🌵" },
     { id: 383, name: "Chevalet de peinture pliable", price: 34, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🖼️" },
+    { id: 425, name: "Kit de reliure artisanale", price: 22, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Créatifs & DIY", icon: "📚" },
+    { id: 426, name: "Set de feutres calligraphie", price: 14, who: "ado", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🖊️" },
+    { id: 427, name: "Kit de fabrication de parfum", price: 32, who: "adulte", occ: "Noël", swatch: "swatch-tan", category: "Créatifs & DIY", icon: "🌺" },
+    { id: 428, name: "Métier à tisser compact", price: 29, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🧶" },
+    { id: 429, name: "Kit de gravure sur bois", price: 26, who: "adulte", occ: "juste pour faire plaisir", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🪵" },
+    { id: 430, name: "Set de masking tape décoratif", price: 9, who: "ado", occ: "remerciement", swatch: "swatch-tan", category: "Créatifs & DIY", icon: "🎀" },
+    { id: 431, name: "Kit de fabrication de bijoux macramé", price: 17, who: "ami·e", occ: "anniversaire", swatch: "swatch-green", category: "Créatifs & DIY", icon: "🪢" },
+    { id: 432, name: "Boîte à couture vintage", price: 24, who: "parent", occ: "crémaillère", swatch: "swatch-pink", category: "Créatifs & DIY", icon: "🧵" },
+    { id: 433, name: "Kit de peinture sur galets", price: 15, who: "enfant", occ: "anniversaire", swatch: "swatch-tan", category: "Créatifs & DIY", icon: "🪨" },
 
-    // ===== Tech & gadgets (76) =====
+    // ===== Tech & gadgets (84) =====
     { id: 18, name: "Écouteurs filaires haute qualité", price: 20, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Tech & gadgets", icon: "🎧" },
     { id: 22, name: "Casque audio sans fil", price: 45, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", fav: true, category: "Tech & gadgets", icon: "🎧" },
     { id: 25, name: "Lampe d'ambiance connectée", price: 36, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-pink", category: "Tech & gadgets", icon: "💡" },
@@ -350,8 +384,16 @@ const GIFTS = [
     { id: 389, name: "Drone compact pour débutant", price: 75, who: "ado", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🚁" },
     { id: 390, name: "Imprimante photo portable", price: 65, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🖨️" },
     { id: 391, name: "Thermomètre de cuisine connecté", price: 24, who: "parent", occ: "crémaillère", swatch: "swatch-green", category: "Tech & gadgets", icon: "🌡️" },
+    { id: 434, name: "Hub USB-C multiport 7-en-1", price: 35, who: "jeune adulte", occ: "crémaillère", swatch: "swatch-green", category: "Tech & gadgets", icon: "🔌" },
+    { id: 435, name: "Balance connectée", price: 45, who: "adulte", occ: "Noël", swatch: "swatch-pink", category: "Tech & gadgets", icon: "⚖️" },
+    { id: 436, name: "Veilleuse connectée pour enfant", price: 29, who: "enfant", occ: "Noël", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🌟" },
+    { id: 437, name: "Agenda de bureau personnalisé", price: 17, who: "collègue", occ: "remerciement", swatch: "swatch-green", category: "Tech & gadgets", icon: "🗓️" },
+    { id: 438, name: "Souris sans fil ergonomique", price: 26, who: "collègue", occ: "crémaillère", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🖱️" },
+    { id: 439, name: "Station de recharge sans fil", price: 32, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-tan", category: "Tech & gadgets", icon: "🔋" },
+    { id: 440, name: "Caméra de sport embarquée", price: 140, who: "ado", occ: "Noël", swatch: "swatch-green", category: "Tech & gadgets", icon: "📹" },
+    { id: 441, name: "Détecteur de qualité d'air", price: 55, who: "parent", occ: "crémaillère", swatch: "swatch-pink", category: "Tech & gadgets", icon: "🌬️" },
 
-    // ===== Petit prix, grand effet (58) =====
+    // ===== Petit prix, grand effet (66) =====
     { id: 1, name: "Chaussettes à motifs rigolotes", price: 8, who: "ado", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "🧦" },
     { id: 2, name: "Porte-clés gravé sur mesure", price: 7, who: "couple", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "🔑" },
     { id: 13, name: "Gourde isotherme", price: 19, who: "jeune adulte", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "🥤" },
@@ -410,6 +452,14 @@ const GIFTS = [
     { id: 397, name: "Boîte à bijoux de voyage", price: 14, who: "adulte", occ: "Noël", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "📦" },
     { id: 398, name: "Range-câbles organisateur", price: 7, who: "collègue", occ: "remerciement", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "🧰" },
     { id: 399, name: "Set de badges épinglette", price: 10, who: "ado", occ: "anniversaire", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "📍" },
+    { id: 442, name: "Marque-place de table originaux", price: 8, who: "collègue", occ: "remerciement", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🎴" },
+    { id: 443, name: "Porte-savon design", price: 7, who: "parent", occ: "crémaillère", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "🧼" },
+    { id: 444, name: "Sous-verres en liège", price: 9, who: "collègue", occ: "remerciement", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "🪵" },
+    { id: 445, name: "Boîte à thé de voyage", price: 11, who: "collègue", occ: "remerciement", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🍵" },
+    { id: 446, name: "Pince à linge décorative", price: 6, who: "ami·e", occ: "juste pour faire plaisir", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "📎" },
+    { id: 447, name: "Petit carnet de citations", price: 8, who: "ado", occ: "anniversaire", swatch: "swatch-pink", category: "Petit prix, grand effet", icon: "📖" },
+    { id: 448, name: "Porte-bougie chauffe-plat", price: 9, who: "parent", occ: "crémaillère", swatch: "swatch-tan", category: "Petit prix, grand effet", icon: "🕯️" },
+    { id: 449, name: "Étiquettes à bagages personnalisées", price: 10, who: "ami·e", occ: "anniversaire", swatch: "swatch-green", category: "Petit prix, grand effet", icon: "🏷️" },
   ];
 
 const CATEGORIES = [
