@@ -293,30 +293,6 @@
     });
   }
 
-  function setupNewsletterForm() {
-    const form = document.getElementById("newsletter-form");
-    const noteEl = document.getElementById("newsletter-note");
-    const input = form.querySelector(".newsletter-input");
-    const submitBtn = form.querySelector(".newsletter-btn");
-
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      if (!input.value) return;
-      submitBtn.disabled = true;
-
-      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-        .then(res => {
-          if (!res.ok) throw new Error("network");
-          form.style.display = "none";
-          noteEl.textContent = "Merci, à vendredi ! 🎁";
-        })
-        .catch(() => {
-          noteEl.textContent = "L'envoi a échoué — réessaie dans un instant.";
-          submitBtn.disabled = false;
-        });
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     const openGiftModal = setupGiftModal();
     buildGiftGrid(openGiftModal);
@@ -324,7 +300,6 @@
     setupHeaderShadow();
     setupMobileMenu();
     setupFilters();
-    setupNewsletterForm();
     setupProposerForm();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
   });
