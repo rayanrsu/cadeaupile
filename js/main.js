@@ -39,6 +39,11 @@
   const catParam = new URLSearchParams(location.search).get("cat");
   const initialCategory = catParam && CATEGORIES.some(c => c.name === catParam) ? catParam : null;
 
+  const giftParam = new URLSearchParams(location.search).get("gift");
+  const initialGiftIndex = giftParam !== null && /^\d+$/.test(giftParam) && GIFTS[Number(giftParam)]
+    ? Number(giftParam)
+    : null;
+
   function buildGiftGrid(openGiftModal) {
     const grid = document.getElementById("gift-grid");
     const frag = document.createDocumentFragment();
@@ -304,7 +309,9 @@
     const shoppingLink = document.getElementById("modal-buy-shopping");
     const similarWrap = document.getElementById("modal-similar");
     const similarList = document.getElementById("modal-similar-list");
+    const shareBtn = document.getElementById("modal-share");
     let lastFocused = null;
+    let currentGift = null;
 
     const close = () => {
       overlay.style.display = "none";
@@ -312,6 +319,7 @@
     };
 
     const open = gift => {
+      currentGift = gift;
       lastFocused = document.activeElement;
       titleEl.textContent = gift.name;
       priceEl.textContent = `≈ ${gift.price} €`;
@@ -353,6 +361,22 @@
 
     overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
     document.getElementById("modal-close").addEventListener("click", close);
+    shareBtn.addEventListener("click", () => {
+      if (!currentGift) return;
+      const index = GIFTS.indexOf(currentGift);
+      if (index === -1) return;
+      const url = `${location.origin}${location.pathname}?gift=${index}#idees`;
+      const original = shareBtn.textContent;
+      navigator.clipboard.writeText(url)
+        .then(() => {
+          shareBtn.textContent = "✓";
+          shareBtn.classList.add("copied");
+        })
+        .catch(() => { window.prompt("Copie ce lien :", url); })
+        .finally(() => {
+          setTimeout(() => { shareBtn.textContent = original; shareBtn.classList.remove("copied"); }, 2000);
+        });
+    });
     document.addEventListener("keydown", e => {
       if (overlay.style.display === "none") return;
       if (e.key === "Escape") { close(); return; }
@@ -440,6 +464,16 @@
     });
     if (sharedFavIndices || initialCategory) {
       document.getElementById("idees").scrollIntoView();
+    }
+
+    document.getElementById("random-gift").addEventListener("click", () => {
+      const gift = GIFTS[Math.floor(Math.random() * GIFTS.length)];
+      openGiftModal(gift);
+    });
+
+    if (initialGiftIndex !== null) {
+      document.getElementById("idees").scrollIntoView();
+      openGiftModal(GIFTS[initialGiftIndex]);
     }
   });
 })();

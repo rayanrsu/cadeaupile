@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
@@ -170,6 +171,7 @@
 
     <div class="search-row">
       <input type="search" id="keyword-search" class="search-input" placeholder="Chercher un mot-clé (ex. thé, enfant, connecté…)" aria-label="Rechercher une idée par mot-clé">
+      <button type="button" id="random-gift" class="random-btn">🎲 Idée au hasard</button>
     </div>
 
     <div class="shared-banner" id="shared-favorites-banner" style="display:none">
@@ -309,6 +311,7 @@
 <div class="modal-overlay" id="gift-modal" style="display:none">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+    <button class="modal-share" id="modal-share" aria-label="Partager cette idée" title="Partager cette idée">↗</button>
     <div class="modal-image" id="modal-image"><span class="modal-icon" id="modal-icon"></span></div>
     <h3 class="modal-title" id="modal-title"></h3>
     <div class="modal-price" id="modal-price"></div>

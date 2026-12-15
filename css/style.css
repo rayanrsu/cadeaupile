@@ -180,13 +180,19 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .favorites-toggle[aria-pressed="true"] { text-decoration: underline; }
 
 /* Gift grid */
-.search-row { margin-bottom: clamp(16px, 2vw, 24px); }
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: clamp(16px, 2vw, 24px); }
 .search-input {
-  width: 100%; min-height: 50px; padding: 0 18px; border: 1px solid var(--border); border-radius: 8px;
+  flex: 1 1 260px; min-height: 50px; padding: 0 18px; border: 1px solid var(--border); border-radius: 8px;
   background: #fff; font-size: 15.5px; color: var(--text);
 }
 .search-input::placeholder { color: #9C948C; }
 .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(255, 107, 91, .2); }
+.random-btn {
+  flex: none; min-height: 50px; padding: 0 18px; border: 1px solid var(--border); border-radius: 8px;
+  background: #fff; color: var(--text); font-size: 14.5px; font-weight: 600; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.random-btn:hover { border-color: var(--primary); background: #FFF6F4; }
 
 .active-category {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: clamp(16px, 2vw, 24px);
@@ -305,6 +311,12 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
   background: #F6F3EF; color: var(--text); cursor: pointer; font-size: 14px;
 }
 .modal-close:hover { background: var(--border); }
+.modal-share {
+  position: absolute; top: 14px; right: 58px; width: 34px; height: 34px; border-radius: 999px; border: 0;
+  background: #F6F3EF; color: var(--text); cursor: pointer; font-size: 15px;
+}
+.modal-share:hover { background: var(--border); }
+.modal-share.copied { background: var(--primary); color: #fff; }
 .modal-image { border-radius: 10px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
 .modal-icon { font-size: 56px; filter: drop-shadow(0 3px 8px rgba(31, 29, 27, .18)); }
 .modal-title { font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px; margin: 0 0 8px; }
