@@ -294,6 +294,13 @@
     } else {
       applyFilters();
     }
+
+    document.querySelectorAll(".chip.selected").forEach(chip => {
+      const row = chip.closest(".filter-chips");
+      if (row && row.scrollWidth > row.clientWidth) {
+        row.scrollLeft = chip.offsetLeft - row.offsetLeft;
+      }
+    });
   }
 
   function setupGiftModal() {

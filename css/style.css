@@ -152,6 +152,15 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .collage-3 { left: 14%; bottom: 0; width: 50%; height: 44%; transform: rotate(2deg); background: linear-gradient(135deg, #EEF3EF, #D5E6DB); }
 .collage-4 { right: 2%; bottom: 6%; width: 40%; height: 36%; transform: rotate(-5deg); background: linear-gradient(135deg, #F1EDE7, #E7E2DA); }
 
+@media (max-width: 700px) {
+  .collage { display: none; }
+  .filter-chips {
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 -22px; padding: 0 22px 6px; scrollbar-width: thin;
+  }
+  .filter-chips .chip { flex: none; }
+}
+
 /* Trust bar */
 .trust { background: #F4F0EA; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px clamp(20px, 4vw, 40px); }
 .trust-inner { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; }
