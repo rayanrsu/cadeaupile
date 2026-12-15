@@ -71,7 +71,6 @@
         document.dispatchEvent(new Event("cadeaupile:favchange"));
       });
       card.querySelector(".gift-cta").addEventListener("click", () => openGiftModal(gift));
-      parseEmoji(card.querySelector(".gift-icon"));
       frag.appendChild(card);
     });
 
@@ -177,7 +176,13 @@
       const visibleCount = matchingCards.length;
       const shownCount = showAll ? visibleCount : Math.min(visibleCount, PREVIEW_LIMIT);
       document.querySelectorAll(".gift-card").forEach(card => { card.style.display = "none"; });
-      matchingCards.slice(0, shownCount).forEach(card => { card.style.display = ""; });
+      matchingCards.slice(0, shownCount).forEach(card => {
+        card.style.display = "";
+        if (!card.dataset.iconLoaded) {
+          parseEmoji(card.querySelector(".gift-icon"));
+          card.dataset.iconLoaded = "true";
+        }
+      });
 
       const hasMore = !showAll && visibleCount > PREVIEW_LIMIT;
       seeAllLink.style.display = hasMore ? "" : "none";
