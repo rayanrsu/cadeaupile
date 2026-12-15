@@ -67,6 +67,8 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
   color: var(--primary); font-size: 15px; font-weight: 600; min-height: 44px; display: flex; align-items: center;
 }
 .nav-cta:hover { background: #FFF1EE; color: var(--primary-active); }
+.nav-highlight { color: var(--primary); font-weight: 700; }
+.nav-mobile a.nav-highlight { color: var(--primary); }
 
 .menu-btn {
   width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
