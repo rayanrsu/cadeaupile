@@ -427,6 +427,7 @@
   function setupChristmasBanner() {
     const banner = document.getElementById("xmas-banner");
     if (!banner) return;
+    parseEmoji(banner.querySelector(".xmas-text"));
     const DISMISS_KEY = "cadeaupile:dismissXmasBanner2026";
     try {
       if (localStorage.getItem(DISMISS_KEY)) banner.style.display = "none";
@@ -457,6 +458,7 @@
     setupProposerForm();
     setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
+    parseEmoji(document.querySelector(".random-icon"));
 
     const dismissBanner = document.getElementById("dismiss-shared-banner");
     dismissBanner.addEventListener("click", () => {
