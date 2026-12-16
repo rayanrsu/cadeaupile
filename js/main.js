@@ -430,6 +430,37 @@
     });
   }
 
+  function setupNewsletterForm() {
+    const form = document.getElementById("newsletter-form");
+    if (!form) return;
+    const errorEl = document.getElementById("newsletter-error");
+    const successEl = document.getElementById("newsletter-success");
+    const submitBtn = form.querySelector(".newsletter-submit");
+    const emailInput = document.getElementById("newsletter-email");
+    const honeypot = form.querySelector('[name="company"]');
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      errorEl.style.display = "none";
+      submitBtn.disabled = true;
+
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: emailInput.value.trim(), company: honeypot.value }),
+      })
+        .then(res => {
+          if (!res.ok) throw new Error("network");
+          form.style.display = "none";
+          successEl.style.display = "block";
+        })
+        .catch(() => {
+          errorEl.style.display = "block";
+          submitBtn.disabled = false;
+        });
+    });
+  }
+
   function setupChristmasBanner() {
     const banner = document.getElementById("xmas-banner");
     if (!banner) return;
@@ -462,6 +493,7 @@
     setupMobileMenu();
     setupFilters(openGiftModal);
     setupProposerForm();
+    setupNewsletterForm();
     setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
     parseEmoji(document.querySelector(".random-icon"));
