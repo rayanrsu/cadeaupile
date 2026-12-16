@@ -44,51 +44,48 @@
     ? GIFTS.find(g => g.id === Number(giftParam)) || null
     : null;
 
-  function buildGiftGrid(openGiftModal) {
-    const grid = document.getElementById("gift-grid");
-    const frag = document.createDocumentFragment();
-    const favs = loadFavs();
+  function isGiftFavorite(gift, favs) {
+    return sharedFavIndices ? sharedFavIndices.has(gift.id) : (favs[gift.name] ?? !!gift.fav);
+  }
 
-    GIFTS.forEach(gift => {
-      const isFav = sharedFavIndices ? sharedFavIndices.has(gift.id) : (favs[gift.name] ?? !!gift.fav);
-      const card = document.createElement("article");
-      card.className = "gift-card";
-      card.dataset.index = gift.id;
-      card.dataset.budget = budgetBucket(gift.price);
-      card.dataset.who = gift.who;
-      card.dataset.occ = gift.occ;
-      card.dataset.category = gift.category;
-      card.dataset.gender = gift.gender || "Mixte";
-      card.dataset.fav = isFav ? "true" : "false";
-      card.innerHTML = `
-        <div class="gift-image ${gift.swatch}">
-          <span class="gift-icon">${gift.icon}</span>
-          <button class="fav-btn${isFav ? " active" : ""}" aria-label="Ajouter aux favoris" aria-pressed="${isFav ? "true" : "false"}">♥</button>
+  function renderGiftCard(gift, favs, openGiftModal) {
+    const isFav = isGiftFavorite(gift, favs);
+    const card = document.createElement("article");
+    card.className = "gift-card";
+    card.dataset.index = gift.id;
+    card.dataset.budget = budgetBucket(gift.price);
+    card.dataset.who = gift.who;
+    card.dataset.occ = gift.occ;
+    card.dataset.category = gift.category;
+    card.dataset.gender = gift.gender || "Mixte";
+    card.dataset.fav = isFav ? "true" : "false";
+    card.innerHTML = `
+      <div class="gift-image ${gift.swatch}">
+        <span class="gift-icon">${gift.icon}</span>
+        <button class="fav-btn${isFav ? " active" : ""}" aria-label="Ajouter aux favoris" aria-pressed="${isFav ? "true" : "false"}">♥</button>
+      </div>
+      <div class="gift-body">
+        <h3 class="gift-name">${gift.name}</h3>
+        <div class="gift-price">≈ ${gift.price} €</div>
+        <div class="gift-tags">
+          <span class="tag-who">${gift.who}</span>
+          <span class="tag-occ">${gift.occ}</span>
         </div>
-        <div class="gift-body">
-          <h3 class="gift-name">${gift.name}</h3>
-          <div class="gift-price">≈ ${gift.price} €</div>
-          <div class="gift-tags">
-            <span class="tag-who">${gift.who}</span>
-            <span class="tag-occ">${gift.occ}</span>
-          </div>
-          <button class="gift-cta" type="button">Voir l'idée</button>
-        </div>
-      `;
-      const favBtn = card.querySelector(".fav-btn");
-      favBtn.addEventListener("click", () => {
-        const active = favBtn.classList.toggle("active");
-        favBtn.setAttribute("aria-pressed", active ? "true" : "false");
-        card.dataset.fav = active ? "true" : "false";
-        favs[gift.name] = active;
-        saveFavs(favs);
-        document.dispatchEvent(new Event("cadeaupile:favchange"));
-      });
-      card.querySelector(".gift-cta").addEventListener("click", () => openGiftModal(gift));
-      frag.appendChild(card);
+        <button class="gift-cta" type="button">Voir l'idée</button>
+      </div>
+    `;
+    const favBtn = card.querySelector(".fav-btn");
+    favBtn.addEventListener("click", () => {
+      const active = favBtn.classList.toggle("active");
+      favBtn.setAttribute("aria-pressed", active ? "true" : "false");
+      card.dataset.fav = active ? "true" : "false";
+      favs[gift.name] = active;
+      saveFavs(favs);
+      document.dispatchEvent(new Event("cadeaupile:favchange"));
     });
-
-    grid.appendChild(frag);
+    card.querySelector(".gift-cta").addEventListener("click", () => openGiftModal(gift));
+    parseEmoji(card.querySelector(".gift-icon"));
+    return card;
   }
 
   function buildCategoryGrid() {
@@ -142,7 +139,8 @@
     return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
 
-  function setupFilters() {
+  function setupFilters(openGiftModal) {
+    const grid = document.getElementById("gift-grid");
     const resultLine = document.getElementById("result-line");
     const emptyState = document.getElementById("gift-grid-empty");
     const activeCategoryBadge = document.getElementById("active-category");
@@ -153,6 +151,7 @@
     const shareFavoritesBtn = document.getElementById("share-favorites");
     const rows = ["budget", "who", "gender", "occ"];
     const PREVIEW_LIMIT = 6;
+    const favs = loadFavs();
     let activeCategory = null;
     let showAll = false;
     let favoritesOnly = false;
@@ -177,27 +176,30 @@
       const nSel = selections.reduce((total, { values }) => total + values.length, 0)
         + (activeCategory ? 1 : 0) + (keyword ? 1 : 0);
 
-      const matchingCards = Array.from(document.querySelectorAll(".gift-card")).filter(card => {
+      const matchingGifts = GIFTS.filter(gift => {
+        const valuesByRow = {
+          budget: budgetBucket(gift.price),
+          who: gift.who,
+          gender: gift.gender || "Mixte",
+          occ: gift.occ,
+        };
         const matchesChips = selections.every(({ row, values }) =>
-          values.length === 0 || values.includes(card.dataset[row])
+          values.length === 0 || values.includes(valuesByRow[row])
         );
-        const matchesCategory = !activeCategory || card.dataset.category === activeCategory;
-        const matchesKeyword = !keyword
-          || normalizeText(card.querySelector(".gift-name").textContent).includes(keyword);
-        const matchesFavorites = !favoritesOnly || card.dataset.fav === "true";
+        const matchesCategory = !activeCategory || gift.category === activeCategory;
+        const matchesKeyword = !keyword || normalizeText(gift.name).includes(keyword);
+        const matchesFavorites = !favoritesOnly || isGiftFavorite(gift, favs);
         return matchesChips && matchesCategory && matchesKeyword && matchesFavorites;
       });
 
-      const visibleCount = matchingCards.length;
+      const visibleCount = matchingGifts.length;
       const shownCount = showAll ? visibleCount : Math.min(visibleCount, PREVIEW_LIMIT);
-      document.querySelectorAll(".gift-card").forEach(card => { card.style.display = "none"; });
-      matchingCards.slice(0, shownCount).forEach(card => {
-        card.style.display = "";
-        if (!card.dataset.iconLoaded) {
-          parseEmoji(card.querySelector(".gift-icon"));
-          card.dataset.iconLoaded = "true";
-        }
+      grid.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      matchingGifts.slice(0, shownCount).forEach(gift => {
+        frag.appendChild(renderGiftCard(gift, favs, openGiftModal));
       });
+      grid.appendChild(frag);
 
       const hasMore = !showAll && visibleCount > PREVIEW_LIMIT;
       seeAllLink.style.display = hasMore ? "" : "none";
@@ -251,8 +253,7 @@
     });
 
     shareFavoritesBtn.addEventListener("click", () => {
-      const indices = Array.from(document.querySelectorAll('.gift-card[data-fav="true"]'))
-        .map(card => card.dataset.index);
+      const indices = GIFTS.filter(gift => isGiftFavorite(gift, favs)).map(gift => gift.id);
       if (!indices.length) return;
       const url = `${location.origin}${location.pathname}?favs=${indices.join(",")}`;
       const original = shareFavoritesBtn.textContent;
@@ -456,11 +457,10 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const openGiftModal = setupGiftModal();
-    buildGiftGrid(openGiftModal);
     buildCategoryGrid();
     setupHeaderShadow();
     setupMobileMenu();
-    setupFilters();
+    setupFilters(openGiftModal);
     setupProposerForm();
     setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
