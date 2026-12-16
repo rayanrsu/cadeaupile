@@ -461,6 +461,143 @@
     });
   }
 
+  // Not real AI: a free, offline keyword heuristic that reuses the existing
+  // chip/category/search filters by simulating clicks on them, so it stays
+  // in sync with applyFilters() for free instead of duplicating its logic.
+  function setupSmartSearch() {
+    const form = document.getElementById("smart-search-form");
+    if (!form) return;
+    const input = document.getElementById("smart-search-input");
+
+    const WHO_KEYWORDS = [
+      { match: ["jeune adulte"], value: "jeune adulte" },
+      { match: ["soi meme", "soi-meme", "pour moi", "moi-meme"], value: "soi-même" },
+      { match: ["ado", "adolescent", "adolescente"], value: "ado" },
+      { match: ["enfant", "gamin", "gamine", "petit garcon", "petite fille"], value: "enfant" },
+      { match: ["couple"], value: "couple" },
+      { match: ["ami", "copain", "copine", "pote"], value: "ami·e" },
+      { match: ["collegue", "boulot"], value: "collègue" },
+      { match: ["maman", "papa", "mere", "pere", "parent", "mamie", "papy", "grand-mere", "grand-pere"], value: "parent" },
+      { match: ["adulte"], value: "adulte" },
+    ];
+
+    const OCC_KEYWORDS = [
+      { match: ["noel"], value: "Noël" },
+      { match: ["anniversaire", "anniv"], value: "anniversaire" },
+      { match: ["valentin"], value: "Saint-Valentin" },
+      { match: ["cremaillere", "emmenagement", "nouvelle maison"], value: "crémaillère" },
+      { match: ["pot de depart", "depart a la retraite"], value: "pot de départ" },
+      { match: ["merci", "remercier", "remerciement"], value: "remerciement" },
+    ];
+
+    const GENDER_KEYWORDS = [
+      { match: ["garcon"], value: "Garçon" },
+      { match: ["fille"], value: "Fille" },
+      { match: ["homme", "monsieur", "mari", "frere"], value: "Homme" },
+      { match: ["femme", "madame", "epouse", "soeur"], value: "Femme" },
+    ];
+
+    const CATEGORY_KEYWORDS = [
+      { match: ["gamer", "jeu video", "jeux video", "gaming", "manette", "console"], value: "Pour les gamers" },
+      { match: ["cuisine", "gourmand", "the", "cafe", "chocolat", "patisserie", "vin"], value: "Gourmands" },
+      { match: ["creatif", "dessin", "peinture", "bricolage", "diy", "manuel", "artisanat"], value: "Créatifs & DIY" },
+      { match: ["tech", "gadget", "geek", "high-tech", "connecte", "informatique"], value: "Tech & gadgets" },
+      { match: ["maison", "cocooning", "deco", "bougie", "relax", "bien-etre", "spa", "cosy"], value: "Cocooning maison" },
+      { match: ["pas cher", "petit budget", "petit prix"], value: "Petit prix, grand effet" },
+    ];
+
+    const INTEREST_KEYWORDS = [
+      ["randonnee", "randonnée"], ["jardinage", "jardin"], ["yoga", "yoga"], ["musique", "musique"],
+      ["voyage", "voyage"], ["photo", "photo"], ["lecture", "livre"], ["livre", "livre"],
+      ["sport", "sport"], ["velo", "vélo"], ["chat", "chat"], ["chien", "chien"],
+    ];
+
+    function findMatch(text, list) {
+      for (const { match, value } of list) {
+        if (match.some(k => text.includes(k))) return value;
+      }
+      return null;
+    }
+
+    function findChipByValue(row, value) {
+      return Array.from(document.querySelectorAll(`.filter-chips[data-row="${row}"] .chip`))
+        .find(c => c.dataset.value === value);
+    }
+
+    function inferWhoFromAge(text) {
+      const ageMatch = text.match(/(\d{1,2})\s*ans?\b/);
+      if (!ageMatch) return null;
+      const age = Number(ageMatch[1]);
+      if (age <= 12) return "enfant";
+      if (age <= 17) return "ado";
+      if (age <= 30) return "jeune adulte";
+      return "adulte";
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const raw = input.value.trim();
+      if (!raw) return;
+      const text = normalizeText(raw);
+
+      document.querySelectorAll(".chip.selected").forEach(chip => chip.click());
+      const clearBtn = document.getElementById("clear-category");
+      if (clearBtn) clearBtn.click();
+
+      // Applied from least to most important: if the combination matches
+      // nothing, we drop them off the front first (weakest signal) rather
+      // than show an empty result for an over-specific free-text guess.
+      const applied = [];
+      const searchInput = document.getElementById("keyword-search");
+
+      const interest = INTEREST_KEYWORDS.find(([key]) => text.includes(key));
+      if (interest && searchInput) {
+        searchInput.value = interest[1];
+        searchInput.dispatchEvent(new Event("input"));
+        applied.push({ click: () => { searchInput.value = ""; searchInput.dispatchEvent(new Event("input")); } });
+      }
+
+      const occ = findMatch(text, OCC_KEYWORDS);
+      if (occ) {
+        const chip = findChipByValue("occ", occ);
+        if (chip) { chip.click(); applied.push(chip); }
+      }
+
+      const category = findMatch(text, CATEGORY_KEYWORDS);
+      if (category) {
+        const tile = Array.from(document.querySelectorAll(".cat-tile")).find(t => t.dataset.category === category);
+        if (tile) { tile.click(); applied.push(tile); }
+      }
+
+      const gender = findMatch(text, GENDER_KEYWORDS);
+      if (gender) {
+        const chip = findChipByValue("gender", gender);
+        if (chip) { chip.click(); applied.push(chip); }
+      }
+
+      const who = findMatch(text, WHO_KEYWORDS) || inferWhoFromAge(text);
+      if (who) {
+        const chip = findChipByValue("who", who);
+        if (chip) { chip.click(); applied.push(chip); }
+      }
+
+      // Budget is the clearest, most literal signal in the sentence ("30€"):
+      // never dropped during relaxation.
+      const budgetMatch = text.match(/(\d{1,4})\s*(?:€|euros?)/) || text.match(/budget\D{0,10}(\d{1,4})/);
+      if (budgetMatch) {
+        const chip = findChipByValue("budget", budgetBucket(Number(budgetMatch[1])));
+        if (chip) chip.click();
+      }
+
+      const emptyState = document.getElementById("gift-grid-empty");
+      while (emptyState && emptyState.style.display !== "none" && applied.length) {
+        applied.shift().click();
+      }
+
+      document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   function setupChristmasBanner() {
     const banner = document.getElementById("xmas-banner");
     if (!banner) return;
@@ -494,6 +631,7 @@
     setupFilters(openGiftModal);
     setupProposerForm();
     setupNewsletterForm();
+    setupSmartSearch();
     setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
     parseEmoji(document.querySelector(".random-icon"));
