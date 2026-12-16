@@ -468,6 +468,18 @@
     const form = document.getElementById("smart-search-form");
     if (!form) return;
     const input = document.getElementById("smart-search-input");
+    const feedbackEl = document.getElementById("smart-search-feedback");
+    let applyingSmartSearch = false;
+
+    // The "Compris : ..." line should disappear the moment the user tweaks
+    // a filter by hand afterward — otherwise it keeps describing a search
+    // that no longer matches what's actually selected.
+    const hideFeedbackIfManual = () => {
+      if (!applyingSmartSearch && feedbackEl) feedbackEl.style.display = "none";
+    };
+    document.querySelectorAll(".chip, .cat-tile").forEach(el => el.addEventListener("click", hideFeedbackIfManual));
+    const keywordInputEl = document.getElementById("keyword-search");
+    if (keywordInputEl) keywordInputEl.addEventListener("input", hideFeedbackIfManual);
 
     const WHO_KEYWORDS = [
       { match: ["jeune adulte"], value: "jeune adulte" },
@@ -560,6 +572,7 @@
       if (!raw) return;
       const text = normalizeText(raw);
 
+      applyingSmartSearch = true;
       document.querySelectorAll(".chip.selected").forEach(chip => chip.click());
       const clearBtn = document.getElementById("clear-category");
       if (clearBtn) clearBtn.click();
@@ -616,10 +629,11 @@
       while (emptyState && emptyState.style.display !== "none" && applied.length) {
         applied.shift().click();
       }
+      applyingSmartSearch = false;
 
       // Read back what actually ended up selected (after relaxation), so the
       // feedback line reflects reality instead of what was first guessed.
-      const feedback = document.getElementById("smart-search-feedback");
+      const feedback = feedbackEl;
       if (feedback) {
         const currentChipValue = row =>
           document.querySelector(`.filter-chips[data-row="${row}"] .chip.selected`)?.dataset.value || null;
