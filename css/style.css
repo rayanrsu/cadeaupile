@@ -136,6 +136,10 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
   transition: background .18s;
 }
 .smart-search-btn:hover { background: var(--primary-hover); }
+.smart-search-feedback {
+  margin: 10px 0 0; padding: 8px 12px; border-radius: 6px; background: #FFF1EE;
+  font-size: 13px; color: #8A3626; font-weight: 500;
+}
 .smart-search-divider {
   display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted);
   font-size: 12.5px; text-transform: uppercase; letter-spacing: .4px; font-weight: 600;

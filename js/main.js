@@ -506,15 +506,33 @@
       { match: ["pas cher", "petit budget", "petit prix"], value: "Petit prix, grand effet" },
     ];
 
+    // Chosen from the words that actually recur most often in GIFTS' names
+    // (checked against the real catalog), so the resulting keyword-search
+    // term is likely to actually match something instead of guessing blind.
     const INTEREST_KEYWORDS = [
       ["randonnee", "randonnée"], ["jardinage", "jardin"], ["yoga", "yoga"], ["musique", "musique"],
       ["voyage", "voyage"], ["photo", "photo"], ["lecture", "livre"], ["livre", "livre"],
       ["sport", "sport"], ["velo", "vélo"], ["chat", "chat"], ["chien", "chien"],
+      ["cuisine", "cuisine"], ["peinture", "peinture"], ["cafe", "café"], ["chocolat", "chocolat"],
+      ["parfum", "parfum"], ["montre", "montre"], ["bougie", "bougie"], ["vin", "vin"],
     ];
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    // Word-boundary matching, not a plain substring check: "the" (≈ "thé")
+    // as a bare substring would also fire inside "esthétique" or
+    // "authentique", wrongly pulling in the Gourmands category. A trailing
+    // "s?" tolerates the most common French plural ("jeux video" also
+    // matching "jeux videos") without reopening that false-positive.
+    function keywordRegExp(k) {
+      return new RegExp(`\\b${escapeRegExp(k)}s?\\b`);
+    }
 
     function findMatch(text, list) {
       for (const { match, value } of list) {
-        if (match.some(k => text.includes(k))) return value;
+        if (match.some(k => keywordRegExp(k).test(text))) return value;
       }
       return null;
     }
@@ -552,7 +570,7 @@
       const applied = [];
       const searchInput = document.getElementById("keyword-search");
 
-      const interest = INTEREST_KEYWORDS.find(([key]) => text.includes(key));
+      const interest = INTEREST_KEYWORDS.find(([key]) => keywordRegExp(key).test(text));
       if (interest && searchInput) {
         searchInput.value = interest[1];
         searchInput.dispatchEvent(new Event("input"));
@@ -597,6 +615,29 @@
       const emptyState = document.getElementById("gift-grid-empty");
       while (emptyState && emptyState.style.display !== "none" && applied.length) {
         applied.shift().click();
+      }
+
+      // Read back what actually ended up selected (after relaxation), so the
+      // feedback line reflects reality instead of what was first guessed.
+      const feedback = document.getElementById("smart-search-feedback");
+      if (feedback) {
+        const currentChipValue = row =>
+          document.querySelector(`.filter-chips[data-row="${row}"] .chip.selected`)?.dataset.value || null;
+        const finalWho = currentChipValue("who");
+        const finalGender = currentChipValue("gender");
+        const finalOcc = currentChipValue("occ");
+        const finalBudget = currentChipValue("budget");
+        const finalCategory = document.querySelector(".cat-tile.active")?.dataset.category || null;
+        const finalKeyword = searchInput && searchInput.value ? searchInput.value : null;
+
+        const labels = [finalWho, finalGender, finalCategory, finalOcc, finalBudget]
+          .filter(Boolean)
+          .concat(finalKeyword ? [`"${finalKeyword}"`] : []);
+
+        feedback.textContent = labels.length
+          ? `Compris : ${labels.join(" · ")}`
+          : "On n'a pas trouvé grand-chose à filtrer dans ta phrase — essaie d'ajouter un budget, un âge ou une catégorie.";
+        feedback.style.display = "";
       }
 
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
