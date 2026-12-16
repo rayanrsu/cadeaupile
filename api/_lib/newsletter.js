@@ -52,8 +52,11 @@ export function buildEmailHtml(ideas, { welcome = false } = {}) {
   const subtitle = welcome
     ? "Bienvenue ! Voici quelques idées pour commencer"
     : "Quelques idées cadeaux de la semaine";
+  // The {{{RESEND_UNSUBSCRIBE_URL}}} merge tag only resolves on a real
+  // Broadcast send — on a one-off transactional email (the welcome email),
+  // it's left as literal unparsed text, so it can't be used there.
   const unsubscribeLine = welcome
-    ? `Tu reçois cet email car tu viens de t'inscrire à la newsletter CadeauPile. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#6B6560;">Se désinscrire</a>`
+    ? `Tu reçois cet email car tu viens de t'inscrire à la newsletter CadeauPile. Tu pourras te désinscrire directement depuis les prochains emails.`
     : `Tu reçois cet email car tu es inscrit·e à la newsletter CadeauPile. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#6B6560;">Se désinscrire</a>`;
   return `<!doctype html>
 <html lang="fr">
