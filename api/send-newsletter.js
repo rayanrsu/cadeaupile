@@ -1,8 +1,9 @@
 // Vercel serverless function — triggered weekly by the cron job defined in
 // vercel.json. Picks one gift idea per category and sends it as a Resend
-// Broadcast to the newsletter Audience.
+// Broadcast to the newsletter segment.
 //
-// Requires RESEND_API_KEY and RESEND_AUDIENCE_ID (same as api/subscribe.js).
+// Requires RESEND_API_KEY (same as api/subscribe.js) and RESEND_SEGMENT_ID —
+// the id of the Resend segment (under Public > Segments) to send to.
 // NEWSLETTER_FROM is optional — defaults to the Resend test sender, which can
 // only deliver to the Resend account's own email. Once a custom domain is
 // verified in Resend, set NEWSLETTER_FROM to an address on that domain
@@ -79,6 +80,10 @@ function buildEmailHtml(ideas) {
               <div style="text-align:center;margin-top:24px;">
                 <a href="${SITE_URL}/" style="display:inline-block;background:#C73A26;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-weight:600;font-size:15px;padding:12px 24px;border-radius:8px;">Voir toutes les idées</a>
               </div>
+              <div style="text-align:center;margin-top:20px;font-family:Arial,sans-serif;font-size:12px;color:#6B6560;">
+                Tu reçois cet email car tu es inscrit·e à la newsletter CadeauPile.
+                <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#6B6560;">Se désinscrire</a>
+              </div>
             </td>
           </tr>
         </table>
@@ -96,9 +101,9 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
-  if (!apiKey || !audienceId) {
-    console.error("Missing RESEND_API_KEY or RESEND_AUDIENCE_ID");
+  const segmentId = process.env.RESEND_SEGMENT_ID;
+  if (!apiKey || !segmentId) {
+    console.error("Missing RESEND_API_KEY or RESEND_SEGMENT_ID");
     return res.status(500).json({ ok: false, error: "not_configured" });
   }
   const from = process.env.NEWSLETTER_FROM || "CadeauPile <onboarding@resend.dev>";
@@ -115,7 +120,7 @@ export default async function handler(req, res) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        audience_id: audienceId,
+        segment_id: segmentId,
         from,
         subject: "🎁 Les idées cadeaux de la semaine",
         html,
