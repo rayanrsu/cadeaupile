@@ -525,7 +525,9 @@
     }
 
     function inferWhoFromAge(text) {
-      const ageMatch = text.match(/(\d{1,2})\s*ans?\b/);
+      // "15 ans" is the clean case, but casual phrasing often drops "ans"
+      // entirely ("mon frère de 15 qui aime..."), so "de 15" is a fallback.
+      const ageMatch = text.match(/(\d{1,2})\s*ans?\b/) || text.match(/\bde\s+(\d{1,2})\b/);
       if (!ageMatch) return null;
       const age = Number(ageMatch[1]);
       if (age <= 12) return "enfant";
@@ -563,16 +565,19 @@
         if (chip) { chip.click(); applied.push(chip); }
       }
 
-      const category = findMatch(text, CATEGORY_KEYWORDS);
-      if (category) {
-        const tile = Array.from(document.querySelectorAll(".cat-tile")).find(t => t.dataset.category === category);
-        if (tile) { tile.click(); applied.push(tile); }
-      }
-
+      // Gender is usually a side-inference (e.g. from "frère"/"maman") rather
+      // than a stated interest, so it's dropped before category: an explicit
+      // interest like "jeux vidéo" is a stronger, more specific signal.
       const gender = findMatch(text, GENDER_KEYWORDS);
       if (gender) {
         const chip = findChipByValue("gender", gender);
         if (chip) { chip.click(); applied.push(chip); }
+      }
+
+      const category = findMatch(text, CATEGORY_KEYWORDS);
+      if (category) {
+        const tile = Array.from(document.querySelectorAll(".cat-tile")).find(t => t.dataset.category === category);
+        if (tile) { tile.click(); applied.push(tile); }
       }
 
       const who = findMatch(text, WHO_KEYWORDS) || inferWhoFromAge(text);
