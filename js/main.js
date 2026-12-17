@@ -312,9 +312,9 @@
   // changes its URL scheme — just slightly less precise).
   const STORE_SEARCH_PATTERNS = {
     "boulanger.com": query => `https://www.boulanger.com/resultats?tr=${query}`,
-    "cultura.com": query => `https://www.cultura.com/search?q=${query}`,
-    "natureetdecouvertes.com": query => `https://www.natureetdecouvertes.com/search?q=${query}`,
-    "maisonsdumonde.com": query => `https://www.maisonsdumonde.com/search?q=${query}`,
+    "cultura.com": query => `https://www.cultura.com/search/results.html?search_query=${query}`,
+    "natureetdecouvertes.com": query => `https://www.natureetdecouvertes.com/?query=${query}`,
+    "maisonsdumonde.com": query => `https://www.maisonsdumonde.com/FR/fr/q/${query}`,
     "action.com": query => `https://www.action.com/fr-fr/search?q=${query}`,
   };
 
