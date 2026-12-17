@@ -13,9 +13,10 @@
 // search on, the model stopped inventing ideas and started echoing generic
 // ones it found on the web (close to what's already in this site's own
 // catalog), which defeats the whole point of this feature. So store URLs
-// are still a best-effort guess, validated/sandboxed below and with a
-// handful of real stores hardcoded correctly client-side once verified by
-// hand (see STORE_SEARCH_PATTERNS in js/main.js).
+// are still a best-effort guess from the model, validated/sandboxed below —
+// except for the handful of real stores in KNOWN_STORE_PATTERNS, verified
+// by hand (same list as STORE_SEARCH_PATTERNS in js/main.js, used for the
+// catalog's own "Voir sur X" links) which always win over the model's guess.
 //
 // Requires MISTRAL_API_KEY as an environment variable. Without it (or on
 // any failure), the client falls back to the free keyword heuristic that
@@ -38,6 +39,17 @@ function sanitizeString(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+// Stores whose real search URL has been verified by hand (same list as
+// STORE_SEARCH_PATTERNS in js/main.js) — these always override whatever the
+// model guessed, since a verified pattern beats a guess every time.
+const KNOWN_STORE_PATTERNS = {
+  "boulanger.com": query => `https://www.boulanger.com/resultats?tr=${query}`,
+  "cultura.com": query => `https://www.cultura.com/search/results.html?search_query=${query}`,
+  "natureetdecouvertes.com": query => `https://www.natureetdecouvertes.com/?query=${query}`,
+  "maisonsdumonde.com": query => `https://www.maisonsdumonde.com/FR/fr/q/${query}`,
+  "action.com": query => `https://www.action.com/fr-fr/search?q=${query}`,
+};
+
 // Trusts Mistral's "search_url" only if it's a real https URL whose host is
 // the exact domain (or a subdomain of it) it also claimed in "store_domain" —
 // this stops the model (or a prompt-injected description) from pointing the
@@ -45,7 +57,11 @@ function sanitizeString(value, maxLength) {
 // direct search on that domain, so the link always lands on the store itself
 // rather than on an intermediate Google search page.
 function buildStoreUrl(rawUrl, storeDomain, name) {
-  const fallback = `https://www.${storeDomain}/search?q=${encodeURIComponent(name)}`;
+  const query = encodeURIComponent(name);
+  const known = KNOWN_STORE_PATTERNS[storeDomain];
+  if (known) return known(query);
+
+  const fallback = `https://www.${storeDomain}/search?q=${query}`;
   if (!rawUrl) return fallback;
   try {
     const url = new URL(rawUrl);
