@@ -28,7 +28,11 @@
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) return;
 
-  const SNOWFLAKE_COUNT = 60;
+  // Fewer, smaller flakes on narrow screens — a count/size tuned for a wide
+  // desktop viewport reads as way too much snow crammed over a phone-width
+  // hero (real user feedback: "on phone the snow takes up too much room").
+  const isNarrow = window.innerWidth < 640;
+  const SNOWFLAKE_COUNT = isNarrow ? 18 : 60;
   const container = document.createElement("div");
   container.className = "snow-container";
   container.setAttribute("aria-hidden", "true");
@@ -39,11 +43,11 @@
     flake.textContent = "❄";
     const duration = 8 + Math.random() * 10;
     const delay = Math.random() * -duration;
-    const size = 10 + Math.random() * 14;
+    const size = isNarrow ? 8 + Math.random() * 7 : 10 + Math.random() * 14;
     const sway = 20 + Math.random() * 40;
     flake.style.left = `${Math.random() * 100}vw`;
     flake.style.fontSize = `${size}px`;
-    flake.style.opacity = String(0.4 + Math.random() * 0.5);
+    flake.style.opacity = isNarrow ? String(0.3 + Math.random() * 0.35) : String(0.4 + Math.random() * 0.5);
     flake.style.animationDuration = `${duration}s`;
     flake.style.animationDelay = `${delay}s`;
     flake.style.setProperty("--sway", `${sway}px`);
