@@ -147,13 +147,13 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
 .ai-search-pick {
   display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--border);
   border-radius: 10px; background: #fff; text-align: left; cursor: pointer; font-family: Inter, sans-serif;
-  transition: border-color .15s, box-shadow .15s;
+  transition: border-color .15s, box-shadow .15s; text-decoration: none; color: inherit;
 }
 .ai-search-pick:hover { border-color: var(--primary); box-shadow: 0 4px 14px -6px rgba(31, 29, 27, .18); }
 .ai-search-pick-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
 .ai-search-pick-body { min-width: 0; }
-.ai-search-pick-name { font-weight: 600; font-size: 14.5px; color: var(--text); margin: 0 0 2px; }
-.ai-search-pick-price { font-size: 13px; color: var(--primary); font-weight: 600; margin: 0 0 4px; }
+.ai-search-pick-name { display: block; font-weight: 600; font-size: 14.5px; color: var(--text); margin: 0 0 2px; }
+.ai-search-pick-price { display: block; font-size: 13px; color: var(--primary); font-weight: 600; margin: 0 0 4px; }
 .ai-search-pick-why { font-size: 13px; color: var(--muted); line-height: 1.4; margin: 0; }
 .smart-search-divider {
   display: flex; align-items: center; gap: 12px; margin: 22px 0; color: var(--muted);

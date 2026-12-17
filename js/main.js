@@ -461,41 +461,71 @@
     });
   }
 
-  // Not real AI: a free, offline keyword heuristic that reuses the existing
+  // "Décris la personne" tries a real AI call first (api/ai-search.js) and
+  // falls back to a free, offline keyword heuristic — reusing the existing
   // chip/category/search filters by simulating clicks on them, so it stays
-  // in sync with applyFilters() for free instead of duplicating its logic.
-  function setupSmartSearch(openGiftModal) {
+  // in sync with applyFilters() for free instead of duplicating its logic —
+  // whenever the AI call fails or isn't configured.
+  function setupSmartSearch() {
     const form = document.getElementById("smart-search-form");
     if (!form) return;
     const input = document.getElementById("smart-search-input");
     const feedbackEl = document.getElementById("smart-search-feedback");
     const aiLoadingEl = document.getElementById("ai-search-loading");
     const aiResultsEl = document.getElementById("ai-search-results");
+    const aiHintEl = document.getElementById("ai-search-hint");
     const submitBtn = form.querySelector(".smart-search-btn");
     let applyingSmartSearch = false;
 
+    // These picks are the model's own invented ideas, not necessarily items
+    // from GIFTS — built with createElement/textContent throughout (never
+    // innerHTML) since every field is untrusted free text from an LLM that
+    // processed the visitor's own input.
     function renderAIPicks(picks) {
       if (!aiResultsEl) return;
       aiResultsEl.innerHTML = "";
       picks.forEach(pick => {
-        const gift = GIFTS.find(g => g.id === pick.id);
-        if (!gift) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ai-search-pick";
-        btn.innerHTML = `
-          <span class="ai-search-pick-icon">${gift.icon}</span>
-          <span class="ai-search-pick-body">
-            <span class="ai-search-pick-name">${gift.name}</span>
-            <span class="ai-search-pick-price">≈ ${gift.price} €</span>
-            <p class="ai-search-pick-why">${pick.why || ""}</p>
-          </span>
-        `;
-        parseEmoji(btn.querySelector(".ai-search-pick-icon"));
-        btn.addEventListener("click", () => openGiftModal(gift));
-        aiResultsEl.appendChild(btn);
+        if (!pick.name) return;
+
+        const link = document.createElement("a");
+        link.className = "ai-search-pick";
+        link.href = `https://www.amazon.fr/s?k=${encodeURIComponent(pick.name)}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+
+        const icon = document.createElement("span");
+        icon.className = "ai-search-pick-icon";
+        icon.textContent = pick.icon || "🎁";
+
+        const body = document.createElement("span");
+        body.className = "ai-search-pick-body";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "ai-search-pick-name";
+        nameEl.textContent = pick.name;
+        body.appendChild(nameEl);
+
+        if (pick.price) {
+          const priceEl = document.createElement("span");
+          priceEl.className = "ai-search-pick-price";
+          priceEl.textContent = `≈ ${pick.price} €`;
+          body.appendChild(priceEl);
+        }
+
+        if (pick.why) {
+          const whyEl = document.createElement("p");
+          whyEl.className = "ai-search-pick-why";
+          whyEl.textContent = pick.why;
+          body.appendChild(whyEl);
+        }
+
+        link.appendChild(icon);
+        link.appendChild(body);
+        parseEmoji(icon);
+        aiResultsEl.appendChild(link);
       });
       aiResultsEl.style.display = picks.length ? "" : "none";
+      if (aiHintEl) aiHintEl.style.display = picks.length ? "" : "none";
     }
 
     // The "Compris : ..." line should disappear the moment the user tweaks
@@ -687,6 +717,7 @@
 
       if (feedbackEl) feedbackEl.style.display = "none";
       if (aiResultsEl) { aiResultsEl.style.display = "none"; aiResultsEl.innerHTML = ""; }
+      if (aiHintEl) aiHintEl.style.display = "none";
       if (aiLoadingEl) aiLoadingEl.style.display = "";
       if (submitBtn) submitBtn.disabled = true;
 
@@ -749,7 +780,7 @@
     setupFilters(openGiftModal);
     setupProposerForm();
     setupNewsletterForm();
-    setupSmartSearch(openGiftModal);
+    setupSmartSearch();
     setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
     parseEmoji(document.querySelector(".random-icon"));

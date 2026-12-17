@@ -1,33 +1,42 @@
 // Vercel serverless function — called by the "Décris la personne" box on the
-// homepage. Sends the user's free-text description, plus a compact version
-// of the whole catalog, to Mistral's API, and asks it to pick the best
-// matching gift ids with a short "why".
+// homepage. Sends the user's free-text description to Mistral and asks it
+// to invent 4-6 realistic, purchasable gift ideas that fit — deliberately
+// not limited to this site's own catalog, since the point of real AI here
+// is to go beyond what a fixed list can offer.
 //
 // Requires MISTRAL_API_KEY as an environment variable. Without it (or on
-// any failure), this returns a clear error and the client falls back to the
-// free keyword heuristic — it never leaves the feature fully broken.
+// any failure), the client falls back to the free keyword heuristic that
+// searches this site's own catalog — the feature never breaks completely.
 //
 // The description length is capped to keep the prompt (and therefore the
 // cost and abuse surface) bounded; there is no per-visitor rate limiting
 // beyond that, since this project has no database to track it with — the
 // Mistral account owner should set a spending cap/alert on their side.
-
-import { loadCatalog } from "./_lib/newsletter.js";
+//
+// Every field Mistral returns is treated as untrusted free text and capped
+// in length here; the client also renders it with textContent rather than
+// innerHTML, never trusting it as markup.
 
 const MAX_DESCRIPTION_LENGTH = 300;
 const MODEL = "mistral-small-latest";
+const MAX_PICKS = 6;
 
-// Grouped by category and encoded as [id, name, price, who] tuples instead
-// of repeating field names per item — cuts the payload roughly in half
-// compared to an array of objects, which matters since this gets sent on
-// every request (≈20k tokens for the full 1500-item catalog this way).
-function compactCatalog(GIFTS) {
-  const grouped = {};
-  GIFTS.forEach(g => {
-    (grouped[g.category] ||= []).push([g.id, g.name, g.price, g.who]);
-  });
-  return grouped;
+function sanitizeString(value, maxLength) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
+
+const SYSTEM_PROMPT = `Tu es un assistant qui trouve des idées cadeaux originales et réalistes, en français, pour un site qui aide les gens à trouver un cadeau rapidement.
+
+On te donne une description libre d'une personne et/ou d'une occasion. Propose entre 4 et 6 idées de cadeaux concrètes et achetables (pas de concept vague). Ce ne sont pas forcément des idées classiques : sois créatif et pertinent, en tenant compte des goûts, de l'âge, du budget et de l'occasion mentionnés si précisés.
+
+Pour chaque idée, donne :
+- "name" : le nom du produit, précis et court (ex. "Casque audio sans fil à réduction de bruit"), jamais une marque précise ni un lien.
+- "price" : un prix réaliste en euros (nombre, sans symbole).
+- "icon" : un seul emoji qui représente bien l'idée.
+- "why" : une phrase courte, en tutoiement, qui explique pourquoi ça correspond.
+
+Réponds UNIQUEMENT avec un JSON valide de cette forme, rien d'autre avant ou après :
+{"picks": [{"name": "...", "price": 25, "icon": "🎧", "why": "..."}, ...]}`;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -51,18 +60,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { GIFTS } = loadCatalog();
-    const catalog = compactCatalog(GIFTS);
-
-    const systemPrompt = `Tu aides à choisir des idées cadeaux. On te donne une description libre d'une personne/occasion, et un catalogue JSON du magasin : un objet où chaque clé est une catégorie, et la valeur une liste d'idées sous la forme [id, nom, prix_en_euros, pour_qui].
-
-Choisis entre 4 et 6 idées du catalogue qui correspondent le mieux à la description. Tu DOIS seulement utiliser des ids qui existent réellement dans le catalogue fourni — n'invente jamais d'idée ni d'id. Pour chaque choix, donne une explication très courte (une phrase, en français, tutoiement) de pourquoi ça correspond.
-
-Réponds UNIQUEMENT avec un JSON valide de cette forme, rien d'autre avant ou après :
-{"picks": [{"id": 123, "why": "..."}, ...]}`;
-
-    const userPrompt = `Description : ${description}\n\nCatalogue (JSON) :\n${JSON.stringify(catalog)}`;
-
     const mistralRes = await fetch("https://api.mistral.ai/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -72,11 +69,11 @@ Réponds UNIQUEMENT avec un JSON valide de cette forme, rien d'autre avant ou ap
       body: JSON.stringify({
         model: MODEL,
         messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: `Description : ${description}` },
         ],
         response_format: { type: "json_object" },
-        temperature: 0.3,
+        temperature: 0.7,
       }),
     });
 
@@ -102,22 +99,21 @@ Réponds UNIQUEMENT avec un JSON valide de cette forme, rien d'autre avant ou ap
     }
 
     const rawPicks = Array.isArray(parsed.picks) ? parsed.picks : [];
-    const giftById = new Map(GIFTS.map(g => [g.id, g]));
 
     const picks = rawPicks
       .map(p => {
-        const gift = giftById.get(Number(p.id));
-        if (!gift) return null;
+        const name = sanitizeString(p.name, 80);
+        if (!name) return null;
+        const price = Number(p.price);
         return {
-          id: gift.id,
-          name: gift.name,
-          price: gift.price,
-          icon: gift.icon,
-          why: typeof p.why === "string" ? p.why.slice(0, 200) : "",
+          name,
+          price: Number.isFinite(price) && price > 0 && price < 5000 ? Math.round(price) : null,
+          icon: sanitizeString(p.icon, 8) || "🎁",
+          why: sanitizeString(p.why, 200),
         };
       })
       .filter(Boolean)
-      .slice(0, 6);
+      .slice(0, MAX_PICKS);
 
     if (!picks.length) {
       return res.status(502).json({ ok: false, error: "no_valid_picks" });
