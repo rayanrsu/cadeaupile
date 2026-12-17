@@ -12,10 +12,23 @@
 
   document.documentElement.classList.add("theme-noel");
 
+  const BULB_COLORS = ["#C73A26", "#D4A017", "#1B6B43", "#F4F1EC"];
+  const garland = document.createElement("div");
+  garland.className = "xmas-garland";
+  garland.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 26; i++) {
+    const bulb = document.createElement("span");
+    bulb.className = "bulb";
+    bulb.style.setProperty("--bulb-color", BULB_COLORS[i % BULB_COLORS.length]);
+    bulb.style.setProperty("--bulb-delay", `${(i % 7) * 0.25}s`);
+    garland.appendChild(bulb);
+  }
+  document.body.insertBefore(garland, document.body.firstChild);
+
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) return;
 
-  const SNOWFLAKE_COUNT = 40;
+  const SNOWFLAKE_COUNT = 60;
   const container = document.createElement("div");
   container.className = "snow-container";
   container.setAttribute("aria-hidden", "true");
