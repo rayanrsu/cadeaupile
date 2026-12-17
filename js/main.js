@@ -464,12 +464,39 @@
   // Not real AI: a free, offline keyword heuristic that reuses the existing
   // chip/category/search filters by simulating clicks on them, so it stays
   // in sync with applyFilters() for free instead of duplicating its logic.
-  function setupSmartSearch() {
+  function setupSmartSearch(openGiftModal) {
     const form = document.getElementById("smart-search-form");
     if (!form) return;
     const input = document.getElementById("smart-search-input");
     const feedbackEl = document.getElementById("smart-search-feedback");
+    const aiLoadingEl = document.getElementById("ai-search-loading");
+    const aiResultsEl = document.getElementById("ai-search-results");
+    const submitBtn = form.querySelector(".smart-search-btn");
     let applyingSmartSearch = false;
+
+    function renderAIPicks(picks) {
+      if (!aiResultsEl) return;
+      aiResultsEl.innerHTML = "";
+      picks.forEach(pick => {
+        const gift = GIFTS.find(g => g.id === pick.id);
+        if (!gift) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ai-search-pick";
+        btn.innerHTML = `
+          <span class="ai-search-pick-icon">${gift.icon}</span>
+          <span class="ai-search-pick-body">
+            <span class="ai-search-pick-name">${gift.name}</span>
+            <span class="ai-search-pick-price">≈ ${gift.price} €</span>
+            <p class="ai-search-pick-why">${pick.why || ""}</p>
+          </span>
+        `;
+        parseEmoji(btn.querySelector(".ai-search-pick-icon"));
+        btn.addEventListener("click", () => openGiftModal(gift));
+        aiResultsEl.appendChild(btn);
+      });
+      aiResultsEl.style.display = picks.length ? "" : "none";
+    }
 
     // The "Compris : ..." line should disappear the moment the user tweaks
     // a filter by hand afterward — otherwise it keeps describing a search
@@ -566,12 +593,7 @@
       return "adulte";
     }
 
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      const raw = input.value.trim();
-      if (!raw) return;
-      const text = normalizeText(raw);
-
+    function runHeuristicSearch(text) {
       applyingSmartSearch = true;
       document.querySelectorAll(".chip.selected").forEach(chip => chip.click());
       const clearBtn = document.getElementById("clear-category");
@@ -655,6 +677,42 @@
       }
 
       document.getElementById("idees").scrollIntoView({ behavior: "smooth" });
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const raw = input.value.trim();
+      if (!raw) return;
+      const text = normalizeText(raw);
+
+      if (feedbackEl) feedbackEl.style.display = "none";
+      if (aiResultsEl) { aiResultsEl.style.display = "none"; aiResultsEl.innerHTML = ""; }
+      if (aiLoadingEl) aiLoadingEl.style.display = "";
+      if (submitBtn) submitBtn.disabled = true;
+
+      fetch("/api/ai-search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ description: raw }),
+      })
+        .then(res => {
+          if (!res.ok) throw new Error("ai_unavailable");
+          return res.json();
+        })
+        .then(data => {
+          if (!data.ok || !Array.isArray(data.picks) || !data.picks.length) throw new Error("ai_empty");
+          renderAIPicks(data.picks);
+          aiResultsEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        })
+        .catch(() => {
+          // Mistral not configured, down, or returned nothing usable: the
+          // free keyword heuristic still gets the user *something* useful.
+          runHeuristicSearch(text);
+        })
+        .finally(() => {
+          if (aiLoadingEl) aiLoadingEl.style.display = "none";
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   }
 
@@ -691,7 +749,7 @@
     setupFilters(openGiftModal);
     setupProposerForm();
     setupNewsletterForm();
-    setupSmartSearch();
+    setupSmartSearch(openGiftModal);
     setupChristmasBanner();
     document.querySelectorAll(".collage-icon").forEach(parseEmoji);
     parseEmoji(document.querySelector(".random-icon"));
