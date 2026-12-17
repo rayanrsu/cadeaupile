@@ -316,6 +316,7 @@
     "natureetdecouvertes.com": query => `https://www.natureetdecouvertes.com/?query=${query}`,
     "maisonsdumonde.com": query => `https://www.maisonsdumonde.com/FR/fr/q/${query}`,
     "action.com": query => `https://www.action.com/fr-fr/search?q=${query}`,
+    "nike.com": query => `https://www.nike.com/fr/w?q=${query}`,
   };
 
   function buildStoreSearchUrl(domain, name) {
