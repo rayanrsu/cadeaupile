@@ -6,10 +6,16 @@
 // also names a real, plausible French store suited to THAT specific idea
 // (a ticket platform for a match ticket, a sports retailer for gear, etc.)
 // instead of always defaulting to an Amazon search, which made no sense for
-// non-physical-product ideas like event tickets. The model is given Mistral's
-// built-in web_search tool and told to actually verify each store's on-site
-// search URL before answering, rather than guess it from training data —
-// guessed URLs for several real stores turned out wrong once tested live.
+// non-physical-product ideas like event tickets.
+//
+// Tried giving the model Mistral's built-in web_search tool so it could
+// verify each store's search URL instead of guessing — reverted: with web
+// search on, the model stopped inventing ideas and started echoing generic
+// ones it found on the web (close to what's already in this site's own
+// catalog), which defeats the whole point of this feature. So store URLs
+// are still a best-effort guess, validated/sandboxed below and with a
+// handful of real stores hardcoded correctly client-side once verified by
+// hand (see STORE_SEARCH_PATTERNS in js/main.js).
 //
 // Requires MISTRAL_API_KEY as an environment variable. Without it (or on
 // any failure), the client falls back to the free keyword heuristic that
@@ -25,13 +31,7 @@
 // innerHTML, never trusting it as markup.
 
 const MAX_DESCRIPTION_LENGTH = 300;
-// A web-search-capable model: lets the model actually look up each store's
-// real on-site search URL via Mistral's built-in web_search tool, instead of
-// guessing one from training data (guesses turned out wrong for several
-// stores — e.g. Cultura, Maisons du Monde, Nature & Découvertes — once
-// tested for real). Costs more per call than mistral-small, since it's a
-// bigger model doing live searches, not just a one-shot free-form reply.
-const MODEL = "mistral-large-latest";
+const MODEL = "mistral-small-latest";
 const MAX_PICKS = 6;
 
 function sanitizeString(value, maxLength) {
@@ -76,14 +76,10 @@ Pour chaque idée, donne :
 - "why" : une phrase courte, en tutoiement, qui explique le rapport direct avec la description.
 - "store_name" : le nom d'une boutique ou plateforme française réelle et adaptée à CE type d'idée précis (ex. "Fnac Spectacles" pour une place de match ou de concert, "Decathlon" pour du matériel de sport, "Cultura" pour un livre ou jeu de société, "Amazon" pour un objet générique). Choisis la boutique la plus logique pour cette idée précise, pas toujours la même.
 - "store_domain" : le nom de domaine de cette boutique (ex. "fnacspectacles.com", "decathlon.fr", "cultura.com", "amazon.fr"), sans "https://" ni chemin.
-- "search_url" : l'URL complète et directe (commençant par "https://") qui lance une recherche de cette idée précise SUR LE SITE de cette boutique (pas une recherche Google). IMPORTANT : utilise l'outil de recherche web pour VÉRIFIER cette URL avant de répondre — fais une vraie recherche sur ce site (ou sur son format d'URL de recherche) plutôt que de deviner. Si après vérification tu n'es pas sûr du format exact pour cette boutique précise, ne mets rien dans "search_url" (laisse-le vide) plutôt que d'inventer une URL qui ne marchera pas.
+- "search_url" : l'URL complète et directe (commençant par "https://") qui lance une recherche de cette idée précise SUR LE SITE de cette boutique (pas une recherche Google), en utilisant le vrai format d'URL de recherche de ce site si tu le connais (ex. "https://www.amazon.fr/s?k=casque+audio", "https://www.decathlon.fr/search?Ntt=ballon+de+football"). L'URL doit être sur le domaine indiqué dans "store_domain".
 
 Réponds UNIQUEMENT avec un JSON valide de cette forme, rien d'autre avant ou après :
 {"picks": [{"name": "...", "price": 25, "icon": "🎧", "why": "...", "store_name": "...", "store_domain": "...", "search_url": "..."}, ...]}`;
-
-// Searching the web for each store's URL takes longer than a plain reply —
-// give the function more room than Vercel's short default before it's killed.
-export const config = { maxDuration: 30 };
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -119,7 +115,6 @@ export default async function handler(req, res) {
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: `Description : ${description}` },
         ],
-        tools: [{ type: "web_search" }],
         response_format: { type: "json_object" },
         temperature: 0.4,
       }),
