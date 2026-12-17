@@ -481,17 +481,25 @@
     // from GIFTS — built with createElement/textContent throughout (never
     // innerHTML) since every field is untrusted free text from an LLM that
     // processed the visitor's own input.
+    function makeAIPickLink(label, href) {
+      const a = document.createElement("a");
+      a.className = "ai-search-pick-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer nofollow";
+      a.textContent = label;
+      return a;
+    }
+
     function renderAIPicks(picks) {
       if (!aiResultsEl) return;
       aiResultsEl.innerHTML = "";
       picks.forEach(pick => {
         if (!pick.name) return;
+        const query = encodeURIComponent(pick.name);
 
-        const link = document.createElement("a");
-        link.className = "ai-search-pick";
-        link.href = `https://www.amazon.fr/s?k=${encodeURIComponent(pick.name)}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer nofollow";
+        const card = document.createElement("div");
+        card.className = "ai-search-pick";
 
         const icon = document.createElement("span");
         icon.className = "ai-search-pick-icon";
@@ -519,10 +527,24 @@
           body.appendChild(whyEl);
         }
 
-        link.appendChild(icon);
-        link.appendChild(body);
+        const linksRow = document.createElement("div");
+        linksRow.className = "ai-search-pick-links";
+        // A store the model picked specifically for this idea (e.g. a
+        // ticket platform for a match ticket) comes first — it's the most
+        // relevant link when present. Amazon stays as the reliable fallback.
+        if (pick.storeName && pick.storeDomain) {
+          linksRow.appendChild(makeAIPickLink(
+            `Voir sur ${pick.storeName}`,
+            `https://www.google.com/search?q=${encodeURIComponent(`site:${pick.storeDomain} ${pick.name}`)}`
+          ));
+        }
+        linksRow.appendChild(makeAIPickLink("Amazon", `https://www.amazon.fr/s?k=${query}`));
+        body.appendChild(linksRow);
+
+        card.appendChild(icon);
+        card.appendChild(body);
         parseEmoji(icon);
-        aiResultsEl.appendChild(link);
+        aiResultsEl.appendChild(card);
       });
       aiResultsEl.style.display = picks.length ? "" : "none";
       if (aiHintEl) aiHintEl.style.display = picks.length ? "" : "none";

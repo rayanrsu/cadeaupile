@@ -2,7 +2,11 @@
 // homepage. Sends the user's free-text description to Mistral and asks it
 // to invent 4-6 realistic, purchasable gift ideas that fit — deliberately
 // not limited to this site's own catalog, since the point of real AI here
-// is to go beyond what a fixed list can offer.
+// is to go beyond what a fixed list can offer. For each idea, the model
+// also names a real, plausible French store suited to THAT specific idea
+// (a ticket platform for a match ticket, a sports retailer for gear, etc.)
+// instead of always defaulting to an Amazon search, which made no sense for
+// non-physical-product ideas like event tickets.
 //
 // Requires MISTRAL_API_KEY as an environment variable. Without it (or on
 // any failure), the client falls back to the free keyword heuristic that
@@ -25,18 +29,27 @@ function sanitizeString(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
-const SYSTEM_PROMPT = `Tu es un assistant qui trouve des idées cadeaux originales et réalistes, en français, pour un site qui aide les gens à trouver un cadeau rapidement.
+// Loose but real domain shape (letters/digits/hyphens, at least one dot,
+// a plausible TLD) — rejects anything that isn't recognizably a domain
+// before it ever gets used to build a URL.
+const DOMAIN_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/i;
 
-On te donne une description libre d'une personne et/ou d'une occasion. Propose entre 4 et 6 idées de cadeaux concrètes et achetables (pas de concept vague). Ce ne sont pas forcément des idées classiques : sois créatif et pertinent, en tenant compte des goûts, de l'âge, du budget et de l'occasion mentionnés si précisés.
+const SYSTEM_PROMPT = `Tu es un assistant qui trouve des idées cadeaux pour un site français qui aide les gens à trouver un cadeau rapidement.
+
+On te donne une description libre d'une personne et/ou d'une occasion. Propose entre 4 et 6 idées de cadeaux concrètes et achetables.
+
+Règle la plus importante : chaque idée DOIT correspondre clairement et directement aux centres d'intérêt, à l'âge, au genre et à l'occasion mentionnés dans la description. Si la description dit "garçon qui aime le foot et les jeux vidéo", toutes les idées doivent avoir un rapport évident avec le foot, le gaming, ou les deux — jamais une idée sans lien (pas de peluche, pas de bijou, pas d'idée générique "pour tout le monde") juste pour varier. Mieux vaut 4 idées très pertinentes que 6 dont certaines sont hors sujet.
 
 Pour chaque idée, donne :
-- "name" : le nom du produit, précis et court (ex. "Casque audio sans fil à réduction de bruit"), jamais une marque précise ni un lien.
+- "name" : le nom du produit ou de l'expérience, précis et court (ex. "Casque audio sans fil à réduction de bruit"), jamais une marque précise ni un lien.
 - "price" : un prix réaliste en euros (nombre, sans symbole).
 - "icon" : un seul emoji qui représente bien l'idée.
-- "why" : une phrase courte, en tutoiement, qui explique pourquoi ça correspond.
+- "why" : une phrase courte, en tutoiement, qui explique le rapport direct avec la description.
+- "store_name" : le nom d'une boutique ou plateforme française réelle et adaptée à CE type d'idée précis (ex. "Fnac Spectacles" pour une place de match ou de concert, "Decathlon" pour du matériel de sport, "Cultura" pour un livre ou jeu de société, "Amazon" pour un objet générique). Choisis la boutique la plus logique pour cette idée précise, pas toujours la même.
+- "store_domain" : le nom de domaine de cette boutique (ex. "fnacspectacles.com", "decathlon.fr", "cultura.com", "amazon.fr"), sans "https://" ni chemin.
 
 Réponds UNIQUEMENT avec un JSON valide de cette forme, rien d'autre avant ou après :
-{"picks": [{"name": "...", "price": 25, "icon": "🎧", "why": "..."}, ...]}`;
+{"picks": [{"name": "...", "price": 25, "icon": "🎧", "why": "...", "store_name": "...", "store_domain": "..."}, ...]}`;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -73,7 +86,7 @@ export default async function handler(req, res) {
           { role: "user", content: `Description : ${description}` },
         ],
         response_format: { type: "json_object" },
-        temperature: 0.7,
+        temperature: 0.4,
       }),
     });
 
@@ -105,11 +118,16 @@ export default async function handler(req, res) {
         const name = sanitizeString(p.name, 80);
         if (!name) return null;
         const price = Number(p.price);
+        const storeName = sanitizeString(p.store_name, 40);
+        const storeDomain = sanitizeString(p.store_domain, 60).toLowerCase();
+        const validStore = storeName && DOMAIN_RE.test(storeDomain);
         return {
           name,
           price: Number.isFinite(price) && price > 0 && price < 5000 ? Math.round(price) : null,
           icon: sanitizeString(p.icon, 8) || "🎁",
           why: sanitizeString(p.why, 200),
+          storeName: validStore ? storeName : null,
+          storeDomain: validStore ? storeDomain : null,
         };
       })
       .filter(Boolean)
