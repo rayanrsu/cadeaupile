@@ -500,3 +500,34 @@ img.emoji { height: 1em; width: 1em; vertical-align: -0.1em; }
   .cat-icon { font-size: 26px; }
   .cat-name { font-size: 15px; left: 14px; right: 14px; bottom: 12px; }
 }
+
+/* Seasonal — Noël (auto-disabled after Dec 25, see js/xmas.js) */
+.theme-noel .site-header {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(90deg, #C73A26 0 16.6%, #F4F1EC 16.6% 33.3%, #1B6B43 33.3% 50%, #C73A26 50% 66.6%, #F4F1EC 66.6% 83.3%, #1B6B43 83.3% 100%) 1;
+}
+.theme-noel .logo-mark { background: #1B6B43; }
+.theme-noel .logo::after { content: "❄"; margin-left: 2px; color: #C73A26; font-size: 15px; }
+.theme-noel .site-footer { border-top: 4px solid; border-image: linear-gradient(90deg, #C73A26 0 50%, #1B6B43 50% 100%) 1; }
+
+.snow-container { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 60; }
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(31, 29, 27, .25);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes snow-fall {
+  0%   { transform: translate(0, -10vh) translateX(0); }
+  25%  { transform: translate(0, 25vh) translateX(var(--sway)); }
+  50%  { transform: translate(0, 50vh) translateX(0); }
+  75%  { transform: translate(0, 75vh) translateX(calc(var(--sway) * -1)); }
+  100% { transform: translate(0, 110vh) translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-container { display: none; }
+}
