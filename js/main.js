@@ -304,6 +304,26 @@
     });
   }
 
+  // Best-known direct search URL for each store used in CATEGORY_STORES,
+  // so "Voir sur [Store]" lands on that store's own search results instead
+  // of going through an intermediate Google "site:" search. Falls back to
+  // a generic /search?q= on the store's domain for any store not listed
+  // here (keeps working even if a pattern below turns out wrong or a store
+  // changes its URL scheme — just slightly less precise).
+  const STORE_SEARCH_PATTERNS = {
+    "boulanger.com": query => `https://www.boulanger.com/resultats?tr=${query}`,
+    "cultura.com": query => `https://www.cultura.com/search?q=${query}`,
+    "natureetdecouvertes.com": query => `https://www.natureetdecouvertes.com/search?q=${query}`,
+    "maisonsdumonde.com": query => `https://www.maisonsdumonde.com/search?q=${query}`,
+    "action.com": query => `https://www.action.com/fr-fr/search?q=${query}`,
+  };
+
+  function buildStoreSearchUrl(domain, name) {
+    const query = encodeURIComponent(name);
+    const pattern = STORE_SEARCH_PATTERNS[domain];
+    return pattern ? pattern(query) : `https://www.${domain}/search?q=${query}`;
+  }
+
   function setupGiftModal() {
     const overlay = document.getElementById("gift-modal");
     const titleEl = document.getElementById("modal-title");
@@ -341,7 +361,7 @@
       shoppingLink.href = `https://www.google.com/search?tbm=shop&q=${query}`;
       const store = CATEGORY_STORES[gift.category];
       storeLink.textContent = store.name;
-      storeLink.href = `https://www.google.com/search?q=${encodeURIComponent("site:" + store.domain + " " + gift.name)}`;
+      storeLink.href = buildStoreSearchUrl(store.domain, gift.name);
 
       const similar = GIFTS
         .filter(g => g.category === gift.category && g.name !== gift.name)
@@ -532,11 +552,8 @@
         // A store the model picked specifically for this idea (e.g. a
         // ticket platform for a match ticket) comes first — it's the most
         // relevant link when present. Amazon stays as the reliable fallback.
-        if (pick.storeName && pick.storeDomain) {
-          linksRow.appendChild(makeAIPickLink(
-            `Voir sur ${pick.storeName}`,
-            `https://www.google.com/search?q=${encodeURIComponent(`site:${pick.storeDomain} ${pick.name}`)}`
-          ));
+        if (pick.storeName && pick.storeUrl) {
+          linksRow.appendChild(makeAIPickLink(`Voir sur ${pick.storeName}`, pick.storeUrl));
         }
         linksRow.appendChild(makeAIPickLink("Amazon", `https://www.amazon.fr/s?k=${query}`));
         body.appendChild(linksRow);
